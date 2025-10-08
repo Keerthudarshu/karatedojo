@@ -1,0 +1,206 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>QR Attendance Scanner - Karate Dojo Pro</title>
+    <link rel="stylesheet" href="../../css/main.css">
+    <script src="https://unpkg.com/html5-qrcode@2.3.8/html5-qrcode.min.js"></script>
+</head>
+<body class="bg-gray-50">
+    <div class="min-h-screen">
+        <nav class="bg-red-600 text-white shadow-lg">
+            <div class="container mx-auto px-4 py-4">
+                <div class="flex justify-between items-center">
+                    <h1 class="text-2xl font-bold">QR Attendance Scanner</h1>
+                    <div class="space-x-4">
+                        <a href="dashboard.html" class="hover:underline">Dashboard</a>
+                        <a href="students.html" class="hover:underline">Students</a>
+                        <a href="attendance-scan.html" class="hover:underline">Attendance</a>
+                        <a href="fees.html" class="hover:underline">Fees</a>
+                        <a href="../../index.html" class="hover:underline">Home</a>
+                    </div>
+                </div>
+            </div>
+        </nav>
+
+        <div class="container mx-auto px-4 py-8">
+            <div class="max-w-2xl mx-auto">
+                <div class="bg-white rounded-lg shadow-md p-6 mb-6">
+                    <h2 class="text-xl font-bold mb-4">Scan Student QR Code</h2>
+                    <div id="reader" class="w-full"></div>
+                    <div class="mt-4 flex justify-center space-x-4">
+                        <button id="startBtn" onclick="startScanner()" class="bg-green-600 text-white px-6 py-2 rounded hover:bg-green-700">
+                            Start Scanner
+                        </button>
+                        <button id="stopBtn" onclick="stopScanner()" class="bg-red-600 text-white px-6 py-2 rounded hover:bg-red-700 hidden">
+                            Stop Scanner
+                        </button>
+                    </div>
+                </div>
+
+                <div id="result" class="hidden bg-white rounded-lg shadow-md p-6">
+                    <h3 class="text-lg font-bold mb-3">Scan Result</h3>
+                    <div id="resultContent"></div>
+                </div>
+
+                <div class="bg-white rounded-lg shadow-md p-6 mt-6">
+                    <h3 class="text-lg font-bold mb-3">Today's Attendance Summary</h3>
+                    <div class="grid grid-cols-2 gap-4">
+                        <div class="text-center p-4 bg-green-50 rounded">
+                            <p class="text-3xl font-bold text-green-600" id="presentCount">0</p>
+                            <p class="text-sm text-gray-600">Present</p>
+                        </div>
+                        <div class="text-center p-4 bg-orange-50 rounded">
+                            <p class="text-3xl font-bold text-orange-600" id="absentCount">0</p>
+                            <p class="text-sm text-gray-600">Absent</p>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="bg-white rounded-lg shadow-md p-6 mt-6">
+                    <h3 class="text-lg font-bold mb-3">Recent Scans</h3>
+                    <div id="recentScans" class="space-y-2">
+                        <p class="text-gray-500">No scans yet</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        const API_BASE = 'http://localhost:3000/api';
+        let html5QrcodeScanner = null;
+        const recentScans = [];
+
+        async function markAttendance(studentId) {
+            try {
+                const response = await fetch(`${API_BASE}/attendance`, {
+                    method: 'POST',
+                    headers: { 'Content-Type': 'application/json' },
+                    body: JSON.stringify({ student_id: studentId })
+                });
+                
+                const data = await response.json();
+                
+                if (data.success) {
+                    const studentResponse = await fetch(`${API_BASE}/students/${studentId}`);
+                    const studentData = await studentResponse.json();
+                    
+                    if (studentData.success) {
+                        const student = studentData.student;
+                        showSuccess(`✅ ${student.name} marked present!`, student);
+                        recentScans.unshift({
+                            name: student.name,
+                            course: student.course,
+                            time: new Date().toLocaleTimeString()
+                        });
+                        updateRecentScans();
+                        updateSummary();
+                    }
+                }
+            } catch (error) {
+                console.error('Error marking attendance:', error);
+                showError('Failed to mark attendance. Please try again.');
+            }
+        }
+
+        function showSuccess(message, student) {
+            const resultDiv = document.getElementById('result');
+            const contentDiv = document.getElementById('resultContent');
+            contentDiv.innerHTML = `
+                <div class="p-4 bg-green-50 border-l-4 border-green-500 rounded">
+                    <p class="text-lg font-bold text-green-800 mb-2">${message}</p>
+                    <div class="text-sm text-gray-700">
+                        <p><strong>Course:</strong> ${student.course}</p>
+                        <p><strong>Belt Level:</strong> ${student.belt_level || 'N/A'}</p>
+                    </div>
+                </div>
+            `;
+            resultDiv.classList.remove('hidden');
+            setTimeout(() => resultDiv.classList.add('hidden'), 3000);
+        }
+
+        function showError(message) {
+            const resultDiv = document.getElementById('result');
+            const contentDiv = document.getElementById('resultContent');
+            contentDiv.innerHTML = `
+                <div class="p-4 bg-red-50 border-l-4 border-red-500 rounded">
+                    <p class="text-lg font-bold text-red-800">${message}</p>
+                </div>
+            `;
+            resultDiv.classList.remove('hidden');
+            setTimeout(() => resultDiv.classList.add('hidden'), 3000);
+        }
+
+        function onScanSuccess(decodedText, decodedResult) {
+            try {
+                const qrData = JSON.parse(decodedText);
+                if (qrData.student_id) {
+                    markAttendance(qrData.student_id);
+                }
+            } catch (error) {
+                console.error('Invalid QR code format:', error);
+                showError('Invalid QR code format');
+            }
+        }
+
+        function startScanner() {
+            html5QrcodeScanner = new Html5Qrcode("reader");
+            html5QrcodeScanner.start(
+                { facingMode: "environment" },
+                { fps: 10, qrbox: 250 },
+                onScanSuccess
+            ).then(() => {
+                document.getElementById('startBtn').classList.add('hidden');
+                document.getElementById('stopBtn').classList.remove('hidden');
+            }).catch(err => {
+                console.error('Error starting scanner:', err);
+                showError('Unable to start camera. Please check permissions.');
+            });
+        }
+
+        function stopScanner() {
+            if (html5QrcodeScanner) {
+                html5QrcodeScanner.stop().then(() => {
+                    document.getElementById('startBtn').classList.remove('hidden');
+                    document.getElementById('stopBtn').classList.add('hidden');
+                });
+            }
+        }
+
+        function updateRecentScans() {
+            const scansDiv = document.getElementById('recentScans');
+            if (recentScans.length === 0) {
+                scansDiv.innerHTML = '<p class="text-gray-500">No scans yet</p>';
+            } else {
+                scansDiv.innerHTML = recentScans.slice(0, 5).map(scan => `
+                    <div class="flex justify-between items-center p-3 bg-gray-50 rounded">
+                        <div>
+                            <p class="font-medium">${scan.name}</p>
+                            <p class="text-sm text-gray-600">${scan.course}</p>
+                        </div>
+                        <span class="text-sm text-gray-500">${scan.time}</span>
+                    </div>
+                `).join('');
+            }
+        }
+
+        async function updateSummary() {
+            try {
+                const response = await fetch(`${API_BASE}/attendance/summary`);
+                const data = await response.json();
+                if (data.success) {
+                    document.getElementById('presentCount').textContent = data.summary.present;
+                    document.getElementById('absentCount').textContent = data.summary.absent;
+                }
+            } catch (error) {
+                console.error('Error updating summary:', error);
+            }
+        }
+
+        updateSummary();
+        setInterval(updateSummary, 30000);
+    </script>
+</body>
+</html>

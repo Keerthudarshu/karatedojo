@@ -43,6 +43,48 @@
 
             <div class="bg-white rounded-lg shadow-md p-6 mb-6">
                 <div class="flex justify-between items-center mb-4">
+                    <h2 class="text-xl font-bold">Generate Monthly Fees for All Students</h2>
+                    <button onclick="toggleBulkFeeForm()" class="bg-blue-600 text-white px-4 py-2 rounded hover:bg-blue-700">
+                        <span id="toggleBulkText">Show Form</span>
+                    </button>
+                </div>
+
+                <form id="bulkFeeForm" class="hidden grid grid-cols-1 md:grid-cols-4 gap-4">
+                    <div>
+                        <label class="block text-sm font-medium mb-1">Amount (₹)</label>
+                        <input type="number" id="bulk_amount" required class="w-full border rounded px-3 py-2" placeholder="2000">
+                    </div>
+                    <div>
+                        <label class="block text-sm font-medium mb-1">Month</label>
+                        <select id="bulk_month" required class="w-full border rounded px-3 py-2">
+                            <option value="January">January</option>
+                            <option value="February">February</option>
+                            <option value="March">March</option>
+                            <option value="April">April</option>
+                            <option value="May">May</option>
+                            <option value="June">June</option>
+                            <option value="July">July</option>
+                            <option value="August">August</option>
+                            <option value="September">September</option>
+                            <option value="October">October</option>
+                            <option value="November">November</option>
+                            <option value="December">December</option>
+                        </select>
+                    </div>
+                    <div>
+                        <label class="block text-sm font-medium mb-1">Due Date</label>
+                        <input type="date" id="bulk_due_date" required class="w-full border rounded px-3 py-2">
+                    </div>
+                    <div class="flex items-end">
+                        <button type="submit" class="w-full bg-blue-600 text-white px-6 py-2 rounded hover:bg-blue-700">
+                            Generate for All
+                        </button>
+                    </div>
+                </form>
+            </div>
+
+            <div class="bg-white rounded-lg shadow-md p-6 mb-6">
+                <div class="flex justify-between items-center mb-4">
                     <h2 class="text-xl font-bold">Create Fee Record</h2>
                     <button onclick="toggleFeeForm()" class="bg-red-600 text-white px-4 py-2 rounded hover:bg-red-700">
                         <span id="toggleFeeText">Show Form</span>
@@ -127,6 +169,19 @@
     <script>
         const API_BASE = 'http://localhost:3000/api';
 
+        function toggleBulkFeeForm() {
+            const form = document.getElementById('bulkFeeForm');
+            const toggleText = document.getElementById('toggleBulkText');
+            if (form.classList.contains('hidden')) {
+                form.classList.remove('hidden');
+                toggleText.textContent = 'Hide Form';
+            } else {
+                form.classList.add('hidden');
+                toggleText.textContent = 'Show Form';
+                form.reset();
+            }
+        }
+
         function toggleFeeForm() {
             const form = document.getElementById('feeForm');
             const toggleText = document.getElementById('toggleFeeText');
@@ -139,6 +194,43 @@
                 form.reset();
             }
         }
+
+        document.getElementById('bulkFeeForm').addEventListener('submit', async (e) => {
+            e.preventDefault();
+            
+            if (!confirm('This will create fee records for ALL students. Continue?')) {
+                return;
+            }
+
+            const bulkData = {
+                amount: document.getElementById('bulk_amount').value,
+                due_date: document.getElementById('bulk_due_date').value,
+                month: document.getElementById('bulk_month').value,
+                year: new Date().getFullYear()
+            };
+
+            try {
+                const response = await fetch(`${API_BASE}/fees/generate-monthly`, {
+                    method: 'POST',
+                    headers: { 'Content-Type': 'application/json' },
+                    body: JSON.stringify(bulkData)
+                });
+                
+                const data = await response.json();
+                
+                if (data.success) {
+                    alert(`✅ Generated fees for ${data.created} students! (${data.skipped} already existed)`);
+                    toggleBulkFeeForm();
+                    loadFees();
+                    loadSummary();
+                } else {
+                    alert('Error: ' + data.message);
+                }
+            } catch (error) {
+                console.error('Error generating bulk fees:', error);
+                alert('Failed to generate fees. Please try again.');
+            }
+        });
 
         async function loadStudentsDropdown() {
             try {

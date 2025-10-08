@@ -24,6 +24,28 @@
         </nav>
 
         <div class="container mx-auto px-4 py-8">
+            <div class="bg-white rounded-lg shadow-md p-4 mb-6 flex flex-wrap gap-4 items-center">
+                <div>
+                    <label class="block text-sm font-medium mb-1">Filter by Date</label>
+                    <input type="date" id="dateFilter" onchange="filterDashboard()" class="border rounded px-3 py-2">
+                </div>
+                <div>
+                    <label class="block text-sm font-medium mb-1">Filter by Course</label>
+                    <select id="courseFilter" onchange="filterDashboard()" class="border rounded px-3 py-2">
+                        <option value="">All Courses</option>
+                        <option value="Karate">Karate</option>
+                        <option value="Yoga">Yoga</option>
+                        <option value="Bharatanatyam">Bharatanatyam</option>
+                        <option value="Arts">Arts</option>
+                    </select>
+                </div>
+                <div class="flex items-end">
+                    <button onclick="resetFilters()" class="bg-gray-500 text-white px-4 py-2 rounded hover:bg-gray-600">
+                        Reset Filters
+                    </button>
+                </div>
+            </div>
+
             <div class="grid grid-cols-1 md:grid-cols-3 gap-6 mb-8">
                 <div class="bg-white rounded-lg shadow-md p-6">
                     <h3 class="text-gray-600 text-sm font-medium mb-2">Total Students</h3>
@@ -80,12 +102,40 @@
     <script>
         const API_BASE = 'http://localhost:3000/api';
 
-        async function loadDashboard() {
+        function getTodayDate() {
+            return new Date().toISOString().split('T')[0];
+        }
+
+        document.getElementById('dateFilter').value = getTodayDate();
+
+        function filterDashboard() {
+            const date = document.getElementById('dateFilter').value;
+            const course = document.getElementById('courseFilter').value;
+            loadDashboard(date, course);
+        }
+
+        function resetFilters() {
+            document.getElementById('dateFilter').value = getTodayDate();
+            document.getElementById('courseFilter').value = '';
+            loadDashboard();
+        }
+
+        async function loadDashboard(date = null, course = null) {
             try {
+                const selectedDate = date || document.getElementById('dateFilter').value || getTodayDate();
+                
+                let summaryUrl = `${API_BASE}/attendance/summary?date=${selectedDate}`;
+                let attendanceUrl = `${API_BASE}/attendance?date=${selectedDate}`;
+                
+                if (course) {
+                    summaryUrl += `&course=${course}`;
+                    attendanceUrl += `&course=${course}`;
+                }
+                
                 const [summary, alerts, attendance] = await Promise.all([
-                    fetch(`${API_BASE}/attendance/summary`).then(r => r.json()),
+                    fetch(summaryUrl).then(r => r.json()),
                     fetch(`${API_BASE}/fees/alerts`).then(r => r.json()),
-                    fetch(`${API_BASE}/attendance`).then(r => r.json())
+                    fetch(attendanceUrl).then(r => r.json())
                 ]);
 
                 if (summary.success) {

@@ -103,4 +103,40 @@ router.get('/alerts', async (req, res) => {
   }
 });
 
+router.post('/generate-monthly', async (req, res) => {
+  try {
+    const { amount, month, year, due_date } = req.body;
+    
+    const students = await query('SELECT student_id FROM students');
+    
+    let created = 0;
+    let skipped = 0;
+    
+    for (const student of students.rows) {
+      try {
+        await query(
+          `INSERT INTO fees (student_id, amount, due_date, month, year)
+           VALUES ($1, $2, $3, $4, $5)
+           ON CONFLICT (student_id, month, year) DO NOTHING`,
+          [student.student_id, amount, due_date, month, year]
+        );
+        created++;
+      } catch (err) {
+        skipped++;
+      }
+    }
+    
+    res.json({ 
+      success: true, 
+      message: `Monthly fees generated successfully`,
+      created,
+      skipped,
+      total: students.rows.length
+    });
+  } catch (error) {
+    console.error('Error generating monthly fees:', error);
+    res.status(500).json({ success: false, message: error.message });
+  }
+});
+
 module.exports = router;

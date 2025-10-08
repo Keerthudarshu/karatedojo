@@ -1,0 +1,1048 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Training Programs - Karate Dojo Pro | Find Your Perfect Martial Arts Path</title>
+    <meta name="description" content="Discover our comprehensive martial arts programs for all ages and skill levels. From kids character development to adult fitness and competitive training - find your perfect fit at Karate Dojo Pro." />
+    <link rel="stylesheet" href="../css/main.css" />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+<script type="module" src="https://static.rocket.new/rocket-web.js?_cfg=https%3A%2F%2Fkaratedoj4528back.builtwithrocket.new&_be=https%3A%2F%2Fapplication.rocket.new&_v=0.1.8"></script>
+</head>
+<body class="bg-background text-text-primary">
+    <!-- Navigation Header -->
+    <nav class="fixed top-0 left-0 right-0 z-50 bg-white/95 backdrop-blur-sm border-b border-gray-200 transition-all duration-300">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex justify-between items-center h-16">
+                <!-- Logo -->
+                <div class="flex items-center">
+                    <div class="flex-shrink-0">
+                        <svg class="h-10 w-10 text-accent" viewBox="0 0 40 40" fill="currentColor">
+                            <path d="M20 2L35 10v20L20 38L5 30V10L20 2z"/>
+                            <path d="M20 8L28 12v16L20 32L12 28V12L20 8z" fill="white"/>
+                            <circle cx="20" cy="20" r="4" fill="currentColor"/>
+                        </svg>
+                    </div>
+                    <div class="ml-3">
+                        <h1 class="text-xl font-montserrat font-bold text-primary">Karate Dojo Pro</h1>
+                        <p class="text-xs text-text-secondary">Building Warriors of Character</p>
+                    </div>
+                </div>
+
+                <!-- Desktop Navigation -->
+                <div class="hidden md:block">
+                    <div class="ml-10 flex items-baseline space-x-8">
+                        <a href="homepage.html" class="text-text-primary hover:text-accent transition-discipline">Home</a>
+                        <a href="programs.html" class="text-accent font-medium border-b-2 border-accent pb-1">Programs</a>
+                        <a href="about.html" class="text-text-primary hover:text-accent transition-discipline">About</a>
+                        <a href="gallery.html" class="text-text-primary hover:text-accent transition-discipline">Gallery</a>
+                        <a href="membership.html" class="text-text-primary hover:text-accent transition-discipline">Membership</a>
+                        <a href="contact.html" class="text-text-primary hover:text-accent transition-discipline">Contact</a>
+                    </div>
+                </div>
+
+                <!-- CTA Button -->
+                <div class="hidden md:block">
+                    <button class="btn-primary">Book Free Trial</button>
+                </div>
+
+                <!-- Mobile menu button -->
+                <div class="md:hidden">
+                    <button id="mobile-menu-button" class="text-text-primary hover:text-accent p-2">
+                        <svg class="h-6 w-6" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 6h16M4 12h16M4 18h16"/>
+                        </svg>
+                    </button>
+                </div>
+            </div>
+        </div>
+
+        <!-- Mobile Navigation Menu -->
+        <div id="mobile-menu" class="md:hidden hidden bg-white border-t border-gray-200">
+            <div class="px-2 pt-2 pb-3 space-y-1">
+                <a href="homepage.html" class="block px-3 py-2 text-text-primary hover:text-accent transition-discipline">Home</a>
+                <a href="programs.html" class="block px-3 py-2 text-accent font-medium">Programs</a>
+                <a href="about.html" class="block px-3 py-2 text-text-primary hover:text-accent transition-discipline">About</a>
+                <a href="gallery.html" class="block px-3 py-2 text-text-primary hover:text-accent transition-discipline">Gallery</a>
+                <a href="membership.html" class="block px-3 py-2 text-text-primary hover:text-accent transition-discipline">Membership</a>
+                <a href="contact.html" class="block px-3 py-2 text-text-primary hover:text-accent transition-discipline">Contact</a>
+                <div class="px-3 py-2">
+                    <button class="btn-primary w-full">Book Free Trial</button>
+                </div>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Hero Section -->
+    <section class="relative pt-16 pb-12 bg-gradient-to-br from-primary via-gray-900 to-black text-white overflow-hidden">
+        <div class="absolute inset-0 opacity-10">
+            <img src="/image/karate image.avif" alt="Karate training background" class="w-full h-full object-cover" loading="lazy" onerror="this.src='https://images.pexels.com/photos/7045715/pexels-photo-7045715.jpeg?auto=compress&cs=tinysrgb&w=2940&h=1960&dpr=1'; this.onerror=null;" />
+        </div>
+        
+        <div class="relative z-10 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-16">
+            <div class="text-center">
+                <h1 class="text-4xl md:text-6xl font-montserrat font-bold mb-6" style="color: white;">
+                    Find Your <span class="text-accent">Perfect Path</span>
+                </h1>
+                <p class="text-xl md:text-2xl mb-8 text-gray-200 max-w-3xl mx-auto">
+                    Comprehensive martial arts programs designed for every age, skill level, and goal. 
+                    From character building to competitive excellence.
+                </p>
+                <div class="flex flex-col sm:flex-row gap-4 justify-center items-center">
+                    <button id="program-finder-btn" class="btn-primary text-lg px-8 py-4 transform hover:scale-105 transition-all duration-300">
+                        Find My Program
+                    </button>
+                    <button class="text-white border-2 border-white px-8 py-4 rounded-lg font-montserrat font-semibold hover:bg-white hover:text-primary transition-all duration-300">
+                        Schedule Visit
+                    </button>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Interactive Program Finder -->
+    <section id="program-finder" class="py-16 bg-surface">
+        <div class="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="text-center mb-12">
+                <h2 class="text-3xl md:text-4xl font-montserrat font-bold text-primary mb-4">Program Finder</h2>
+                <p class="text-text-secondary text-lg">Answer a few questions to discover your ideal training path</p>
+            </div>
+
+            <div class="card max-w-2xl mx-auto">
+                <div id="finder-step-1" class="finder-step">
+                    <h3 class="text-xl font-montserrat font-semibold mb-6 text-center">What's your age group?</h3>
+                    <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+                        <button class="age-option p-6 border-2 border-gray-200 rounded-lg hover:border-accent hover:bg-red-50 transition-all duration-300" data-age="kids">
+                            <div class="text-center">
+                                <svg class="w-12 h-12 mx-auto mb-3 text-accent" fill="currentColor" viewBox="0 0 20 20">
+                                    <path d="M9 12l2 2 4-4m6 2a9 9 0 11-18 0 9 9 0 0118 0z"/>
+                                </svg>
+                                <h4 class="font-montserrat font-semibold mb-2">Kids (4-12)</h4>
+                                <p class="text-sm text-text-secondary">Character development and fun learning</p>
+                            </div>
+                        </button>
+                        <button class="age-option p-6 border-2 border-gray-200 rounded-lg hover:border-accent hover:bg-red-50 transition-all duration-300" data-age="teen">
+                            <div class="text-center">
+                                <svg class="w-12 h-12 mx-auto mb-3 text-accent" fill="currentColor" viewBox="0 0 20 20">
+                                    <path d="M13 6a3 3 0 11-6 0 3 3 0 016 0zM18 8a2 2 0 11-4 0 2 2 0 014 0zM14 15a4 4 0 00-8 0v3h8v-3z"/>
+                                </svg>
+                                <h4 class="font-montserrat font-semibold mb-2">Teens (13-17)</h4>
+                                <p class="text-sm text-text-secondary">Leadership and advanced techniques</p>
+                            </div>
+                        </button>
+                        <button class="age-option p-6 border-2 border-gray-200 rounded-lg hover:border-accent hover:bg-red-50 transition-all duration-300" data-age="adult">
+                            <div class="text-center">
+                                <svg class="w-12 h-12 mx-auto mb-3 text-accent" fill="currentColor" viewBox="0 0 20 20">
+                                    <path d="M10 9a3 3 0 100-6 3 3 0 000 6zm-7 9a7 7 0 1114 0H3z"/>
+                                </svg>
+                                <h4 class="font-montserrat font-semibold mb-2">Adults (18+)</h4>
+                                <p class="text-sm text-text-secondary">Fitness, stress relief, and mastery</p>
+                            </div>
+                        </button>
+                        <button class="age-option p-6 border-2 border-gray-200 rounded-lg hover:border-accent hover:bg-red-50 transition-all duration-300" data-age="family">
+                            <div class="text-center">
+                                <svg class="w-12 h-12 mx-auto mb-3 text-accent" fill="currentColor" viewBox="0 0 20 20">
+                                    <path d="M9 6a3 3 0 11-6 0 3 3 0 016 0zM17 6a3 3 0 11-6 0 3 3 0 016 0zM12.93 17c.046-.327.07-.66.07-1a6.97 6.97 0 00-1.5-4.33A5 5 0 0119 16v1h-6.07zM6 11a5 5 0 015 5v1H1v-1a5 5 0 015-5z"/>
+                                </svg>
+                                <h4 class="font-montserrat font-semibold mb-2">Family</h4>
+                                <p class="text-sm text-text-secondary">Train together, grow together</p>
+                            </div>
+                        </button>
+                    </div>
+                </div>
+
+                <div id="finder-step-2" class="finder-step hidden">
+                    <h3 class="text-xl font-montserrat font-semibold mb-6 text-center">What's your experience level?</h3>
+                    <div class="space-y-4">
+                        <button class="experience-option w-full p-4 border-2 border-gray-200 rounded-lg hover:border-accent hover:bg-red-50 transition-all duration-300 text-left" data-experience="beginner">
+                            <h4 class="font-montserrat font-semibold mb-1">Complete Beginner</h4>
+                            <p class="text-sm text-text-secondary">Never practiced martial arts before</p>
+                        </button>
+                        <button class="experience-option w-full p-4 border-2 border-gray-200 rounded-lg hover:border-accent hover:bg-red-50 transition-all duration-300 text-left" data-experience="some">
+                            <h4 class="font-montserrat font-semibold mb-1">Some Experience</h4>
+                            <p class="text-sm text-text-secondary">Practiced martial arts casually or in the past</p>
+                        </button>
+                        <button class="experience-option w-full p-4 border-2 border-gray-200 rounded-lg hover:border-accent hover:bg-red-50 transition-all duration-300 text-left" data-experience="experienced">
+                            <h4 class="font-montserrat font-semibold mb-1">Experienced</h4>
+                            <p class="text-sm text-text-secondary">Regular practitioner looking for advanced training</p>
+                        </button>
+                    </div>
+                </div>
+
+                <div id="finder-results" class="finder-step hidden">
+                    <div class="text-center">
+                        <svg class="w-16 h-16 mx-auto mb-4 text-success" fill="currentColor" viewBox="0 0 20 20">
+                            <path fill-rule="evenodd" d="M10 18a8 8 0 100-16 8 8 0 000 16zm3.707-9.293a1 1 0 00-1.414-1.414L9 10.586 7.707 9.293a1 1 0 00-1.414 1.414l2 2a1 1 0 001.414 0l4-4z" clip-rule="evenodd"/>
+                        </svg>
+                        <h3 class="text-2xl font-montserrat font-bold mb-4">Perfect Match Found!</h3>
+                        <div id="recommended-program" class="bg-gray-50 rounded-lg p-6 mb-6">
+                            <!-- Dynamic content will be inserted here -->
+                        </div>
+                        <button class="btn-primary mr-4">Book Free Trial</button>
+                        <button id="restart-finder" class="text-accent font-medium hover:text-red-700 transition-discipline">Find Another Program</button>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Kids Programs Section -->
+    <section class="py-16 bg-white">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="text-center mb-12">
+                <h2 class="text-3xl md:text-4xl font-montserrat font-bold text-primary mb-4">Kids Programs</h2>
+                <p class="text-text-secondary text-lg max-w-2xl mx-auto">Building character, confidence, and discipline through age-appropriate martial arts training</p>
+            </div>
+
+            <div class="grid grid-cols-1 lg:grid-cols-2 gap-8 mb-12">
+                <!-- Little Dragons (4-6) -->
+                <div class="card group hover:shadow-authority transition-all duration-300">
+                    <div class="overflow-hidden rounded-lg mb-6">
+                        <img src="/image/student_image.jpeg" alt="Little Dragons karate class" class="w-full h-48 object-cover group-hover:scale-105 transition-transform duration-300" loading="lazy" onerror="this.src='https://images.pixabay.com/photo/2017/08/06/12/52/people-2592247_960_720.jpg'; this.onerror=null;" />
+                    </div>
+                    <div class="flex items-center justify-between mb-4">
+                        <h3 class="text-2xl font-montserrat font-bold">Little Dragons</h3>
+                        <span class="bg-accent text-white px-3 py-1 rounded-full text-sm font-medium">Ages 4-6</span>
+                    </div>
+                    <p class="text-text-secondary mb-4">Our youngest warriors learn through play-based activities that develop motor skills, listening abilities, and basic respect concepts.</p>
+                    
+                    <div class="mb-6">
+                        <h4 class="font-montserrat font-semibold mb-3">Program Highlights:</h4>
+                        <ul class="space-y-2 text-sm text-text-secondary">
+                            <li class="flex items-center">
+                                <svg class="w-4 h-4 mr-2 text-success" fill="currentColor" viewBox="0 0 20 20">
+                                    <path fill-rule="evenodd" d="M16.707 5.293a1 1 0 010 1.414l-8 8a1 1 0 01-1.414 0l-4-4a1 1 0 011.414-1.414L8 12.586l7.293-7.293a1 1 0 011.414 0z" clip-rule="evenodd"/>
+                                </svg>
+                                Fun games that teach basic techniques
+                            </li>
+                            <li class="flex items-center">
+                                <svg class="w-4 h-4 mr-2 text-success" fill="currentColor" viewBox="0 0 20 20">
+                                    <path fill-rule="evenodd" d="M16.707 5.293a1 1 0 010 1.414l-8 8a1 1 0 01-1.414 0l-4-4a1 1 0 011.414-1.414L8 12.586l7.293-7.293a1 1 0 011.414 0z" clip-rule="evenodd"/>
+                                </svg>
+                                Character development through stories
+                            </li>
+                            <li class="flex items-center">
+                                <svg class="w-4 h-4 mr-2 text-success" fill="currentColor" viewBox="0 0 20 20">
+                                    <path fill-rule="evenodd" d="M16.707 5.293a1 1 0 010 1.414l-8 8a1 1 0 01-1.414 0l-4-4a1 1 0 011.414-1.414L8 12.586l7.293-7.293a1 1 0 011.414 0z" clip-rule="evenodd"/>
+                                </svg>
+                                Parent observation encouraged
+                            </li>
+                            <li class="flex items-center">
+                                <svg class="w-4 h-4 mr-2 text-success" fill="currentColor" viewBox="0 0 20 20">
+                                    <path fill-rule="evenodd" d="M16.707 5.293a1 1 0 010 1.414l-8 8a1 1 0 01-1.414 0l-4-4a1 1 0 011.414-1.414L8 12.586l7.293-7.293a1 1 0 011.414 0z" clip-rule="evenodd"/>
+                                </svg>
+                                Small class sizes (max 8 students)
+                            </li>
+                        </ul>
+                    </div>
+
+                    <div class="border-t border-gray-200 pt-4">
+                        <div class="flex justify-between items-center mb-4">
+                            <div>
+                                <p class="text-sm text-text-secondary">Class Schedule</p>
+                                <p class="font-medium">Tue/Thu 4:00-4:30 PM</p>
+                            </div>
+                            <div class="text-right">
+                                <p class="text-sm text-text-secondary">Instructor</p>
+                                <p class="font-medium">Sensei Maria</p>
+                            </div>
+                        </div>
+                        <button class="btn-primary w-full">Book Free Trial</button>
+                    </div>
+                </div>
+
+                <!-- Young Warriors (7-12) -->
+                <div class="card group hover:shadow-authority transition-all duration-300">
+                    <div class="overflow-hidden rounded-lg mb-6">
+                        <img src="/image/teen wariours.jpeg" alt="Young Warriors karate training" class="w-full h-48 object-cover group-hover:scale-105 transition-transform duration-300" loading="lazy" onerror="this.src='https://images.unsplash.com/photo-1544717297-fa95b6ee9643?q=80&w=800&h=600&auto=format&fit=crop&ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D'; this.onerror=null;" />
+                    </div>
+                    <div class="flex items-center justify-between mb-4">
+                        <h3 class="text-2xl font-montserrat font-bold">Young Warriors</h3>
+                        <span class="bg-accent text-white px-3 py-1 rounded-full text-sm font-medium">Ages 7-12</span>
+                    </div>
+                    <p class="text-text-secondary mb-4">Structured training that builds real martial arts skills while emphasizing respect, discipline, and anti-bullying strategies.</p>
+                    
+                    <div class="mb-6">
+                        <h4 class="font-montserrat font-semibold mb-3">Program Highlights:</h4>
+                        <ul class="space-y-2 text-sm text-text-secondary">
+                            <li class="flex items-center">
+                                <svg class="w-4 h-4 mr-2 text-success" fill="currentColor" viewBox="0 0 20 20">
+                                    <path fill-rule="evenodd" d="M16.707 5.293a1 1 0 010 1.414l-8 8a1 1 0 01-1.414 0l-4-4a1 1 0 011.414-1.414L8 12.586l7.293-7.293a1 1 0 011.414 0z" clip-rule="evenodd"/>
+                                </svg>
+                                Traditional karate techniques and forms
+                            </li>
+                            <li class="flex items-center">
+                                <svg class="w-4 h-4 mr-2 text-success" fill="currentColor" viewBox="0 0 20 20">
+                                    <path fill-rule="evenodd" d="M16.707 5.293a1 1 0 010 1.414l-8 8a1 1 0 01-1.414 0l-4-4a1 1 0 011.414-1.414L8 12.586l7.293-7.293a1 1 0 011.414 0z" clip-rule="evenodd"/>
+                                </svg>
+                                Anti-bullying and self-defense skills
+                            </li>
+                            <li class="flex items-center">
+                                <svg class="w-4 h-4 mr-2 text-success" fill="currentColor" viewBox="0 0 20 20">
+                                    <path fill-rule="evenodd" d="M16.707 5.293a1 1 0 010 1.414l-8 8a1 1 0 01-1.414 0l-4-4a1 1 0 011.414-1.414L8 12.586l7.293-7.293a1 1 0 011.414 0z" clip-rule="evenodd"/>
+                                </svg>
+                                Belt progression system
+                            </li>
+                            <li class="flex items-center">
+                                <svg class="w-4 h-4 mr-2 text-success" fill="currentColor" viewBox="0 0 20 20">
+                                    <path fill-rule="evenodd" d="M16.707 5.293a1 1 0 010 1.414l-8 8a1 1 0 01-1.414 0l-4-4a1 1 0 011.414-1.414L8 12.586l7.293-7.293a1 1 0 011.414 0z" clip-rule="evenodd"/>
+                                </svg>
+                                Leadership opportunities
+                            </li>
+                        </ul>
+                    </div>
+
+                    <div class="border-t border-gray-200 pt-4">
+                        <div class="flex justify-between items-center mb-4">
+                            <div>
+                                <p class="text-sm text-text-secondary">Class Schedule</p>
+                                <p class="font-medium">Mon/Wed/Fri 5:00-6:00 PM</p>
+                            </div>
+                            <div class="text-right">
+                                <p class="text-sm text-text-secondary">Instructor</p>
+                                <p class="font-medium">Sensei David</p>
+                            </div>
+                        </div>
+                        <button class="btn-primary w-full">Book Free Trial</button>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Kids Program Benefits -->
+            <div class="bg-surface rounded-lg p-8">
+                <h3 class="text-2xl font-montserrat font-bold text-center mb-8">Why Parents Choose Our Kids Programs</h3>
+                <div class="grid grid-cols-1 md:grid-cols-3 gap-8">
+                    <div class="text-center">
+                        <div class="w-16 h-16 bg-accent rounded-full flex items-center justify-center mx-auto mb-4">
+                            <svg class="w-8 h-8 text-white" fill="currentColor" viewBox="0 0 20 20">
+                                <path d="M9 12l2 2 4-4m6 2a9 9 0 11-18 0 9 9 0 0118 0z"/>
+                            </svg>
+                        </div>
+                        <h4 class="font-montserrat font-semibold mb-2">Character First</h4>
+                        <p class="text-text-secondary text-sm">Respect, discipline, and integrity are woven into every lesson</p>
+                    </div>
+                    <div class="text-center">
+                        <div class="w-16 h-16 bg-success rounded-full flex items-center justify-center mx-auto mb-4">
+                            <svg class="w-8 h-8 text-white" fill="currentColor" viewBox="0 0 20 20">
+                                <path fill-rule="evenodd" d="M12 7a1 1 0 110-2h5a1 1 0 011 1v5a1 1 0 11-2 0V8.414l-4.293 4.293a1 1 0 01-1.414 0L8 10.414l-4.293 4.293a1 1 0 01-1.414-1.414l5-5a1 1 0 011.414 0L11 10.586 14.586 7H12z" clip-rule="evenodd"/>
+                            </svg>
+                        </div>
+                        <h4 class="font-montserrat font-semibold mb-2">Proven Results</h4>
+                        <p class="text-text-secondary text-sm">Improved focus, confidence, and academic performance</p>
+                    </div>
+                    <div class="text-center">
+                        <div class="w-16 h-16 bg-amber-600 rounded-full flex items-center justify-center mx-auto mb-4">
+                            <svg class="w-8 h-8 text-white" fill="currentColor" viewBox="0 0 20 20">
+                                <path d="M9 6a3 3 0 11-6 0 3 3 0 016 0zM17 6a3 3 0 11-6 0 3 3 0 016 0zM12.93 17c.046-.327.07-.66.07-1a6.97 6.97 0 00-1.5-4.33A5 5 0 0119 16v1h-6.07zM6 11a5 5 0 015 5v1H1v-1a5 5 0 015-5z"/>
+                            </svg>
+                        </div>
+                        <h4 class="font-montserrat font-semibold mb-2">Safe Environment</h4>
+                        <p class="text-text-secondary text-sm">Certified instructors and comprehensive safety protocols</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Teen Programs Section -->
+    <section class="py-16 bg-surface">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="text-center mb-12">
+                <h2 class="text-3xl md:text-4xl font-montserrat font-bold text-primary mb-4">Teen Warriors Program</h2>
+                <p class="text-text-secondary text-lg max-w-2xl mx-auto">Advanced training and leadership development for teenage martial artists</p>
+            </div>
+
+            <div class="grid grid-cols-1 lg:grid-cols-2 gap-12 items-center">
+                <div>
+                    <img src="/image/karatedo.jpg" alt="Teen karate training session" class="w-full h-96 object-cover rounded-lg shadow-discipline" loading="lazy" onerror="this.src='https://images.pexels.com/photos/7045715/pexels-photo-7045715.jpeg?auto=compress&cs=tinysrgb&w=800&h=600&dpr=1'; this.onerror=null;" />
+                </div>
+                <div>
+                    <div class="flex items-center mb-4">
+                        <span class="bg-accent text-white px-4 py-2 rounded-full text-sm font-medium mr-4">Ages 13-17</span>
+                        <span class="bg-success text-white px-4 py-2 rounded-full text-sm font-medium">All Levels Welcome</span>
+                    </div>
+                    <h3 class="text-2xl font-montserrat font-bold mb-4">Building Tomorrow's Leaders</h3>
+                    <p class="text-text-secondary mb-6">Our Teen Warriors program combines advanced martial arts techniques with leadership development, preparing young adults for success in all areas of life.</p>
+                    
+                    <div class="space-y-4 mb-8">
+                        <div class="flex items-start">
+                            <svg class="w-6 h-6 mr-3 text-accent mt-1" fill="currentColor" viewBox="0 0 20 20">
+                                <path fill-rule="evenodd" d="M10 18a8 8 0 100-16 8 8 0 000 16zm3.707-9.293a1 1 0 00-1.414-1.414L9 10.586 7.707 9.293a1 1 0 00-1.414 1.414l2 2a1 1 0 001.414 0l4-4z" clip-rule="evenodd"/>
+                            </svg>
+                            <div>
+                                <h4 class="font-montserrat font-semibold">Advanced Techniques</h4>
+                                <p class="text-text-secondary text-sm">Complex kata, sparring, and weapon forms</p>
+                            </div>
+                        </div>
+                        <div class="flex items-start">
+                            <svg class="w-6 h-6 mr-3 text-accent mt-1" fill="currentColor" viewBox="0 0 20 20">
+                                <path fill-rule="evenodd" d="M10 18a8 8 0 100-16 8 8 0 000 16zm3.707-9.293a1 1 0 00-1.414-1.414L9 10.586 7.707 9.293a1 1 0 00-1.414 1.414l2 2a1 1 0 001.414 0l4-4z" clip-rule="evenodd"/>
+                            </svg>
+                            <div>
+                                <h4 class="font-montserrat font-semibold">Leadership Training</h4>
+                                <p class="text-text-secondary text-sm">Mentoring younger students and assistant teaching</p>
+                            </div>
+                        </div>
+                        <div class="flex items-start">
+                            <svg class="w-6 h-6 mr-3 text-accent mt-1" fill="currentColor" viewBox="0 0 20 20">
+                                <path fill-rule="evenodd" d="M10 18a8 8 0 100-16 8 8 0 000 16zm3.707-9.293a1 1 0 00-1.414-1.414L9 10.586 7.707 9.293a1 1 0 00-1.414 1.414l2 2a1 1 0 001.414 0l4-4z" clip-rule="evenodd"/>
+                            </svg>
+                            <div>
+                                <h4 class="font-montserrat font-semibold">Competition Preparation</h4>
+                                <p class="text-text-secondary text-sm">Tournament training and competitive opportunities</p>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="bg-white rounded-lg p-6 mb-6">
+                        <div class="flex justify-between items-center mb-4">
+                            <div>
+                                <p class="text-sm text-text-secondary">Class Schedule</p>
+                                <p class="font-medium">Mon/Wed/Fri 6:15-7:15 PM</p>
+                            </div>
+                            <div class="text-right">
+                                <p class="text-sm text-text-secondary">Lead Instructor</p>
+                                <p class="font-medium">Sensei Michael</p>
+                            </div>
+                        </div>
+                        <button class="btn-primary w-full">Book Free Trial</button>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Adult Programs Section -->
+    <section class="py-16 bg-white">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="text-center mb-12">
+                <h2 class="text-3xl md:text-4xl font-montserrat font-bold text-primary mb-4">Adult Programs</h2>
+                <p class="text-text-secondary text-lg max-w-2xl mx-auto">Stress relief, fitness, and personal growth through traditional martial arts</p>
+            </div>
+
+            <div class="grid grid-cols-1 lg:grid-cols-3 gap-8">
+                <!-- Beginner Adult -->
+                <div class="card group hover:shadow-authority transition-all duration-300">
+                    <div class="overflow-hidden rounded-lg mb-6">
+                        <img src="/image/karatedo.jpg" alt="Adult beginner karate class" class="w-full h-48 object-cover group-hover:scale-105 transition-transform duration-300" loading="lazy" onerror="this.src='https://images.unsplash.com/photo-1544717297-fa95b6ee9643?q=80&w=800&h=600&auto=format&fit=crop&ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D'; this.onerror=null;" />
+                    </div>
+                    <h3 class="text-xl font-montserrat font-bold mb-3">Beginner Adult</h3>
+                    <p class="text-text-secondary mb-4">Perfect for complete beginners. Learn at your own pace in a supportive, non-intimidating environment.</p>
+                    
+                    <ul class="space-y-2 text-sm text-text-secondary mb-6">
+                        <li class="flex items-center">
+                            <svg class="w-4 h-4 mr-2 text-success" fill="currentColor" viewBox="0 0 20 20">
+                                <path fill-rule="evenodd" d="M16.707 5.293a1 1 0 010 1.414l-8 8a1 1 0 01-1.414 0l-4-4a1 1 0 011.414-1.414L8 12.586l7.293-7.293a1 1 0 011.414 0z" clip-rule="evenodd"/>
+                            </svg>
+                            No experience required
+                        </li>
+                        <li class="flex items-center">
+                            <svg class="w-4 h-4 mr-2 text-success" fill="currentColor" viewBox="0 0 20 20">
+                                <path fill-rule="evenodd" d="M16.707 5.293a1 1 0 010 1.414l-8 8a1 1 0 01-1.414 0l-4-4a1 1 0 011.414-1.414L8 12.586l7.293-7.293a1 1 0 011.414 0z" clip-rule="evenodd"/>
+                            </svg>
+                            Flexible scheduling
+                        </li>
+                        <li class="flex items-center">
+                            <svg class="w-4 h-4 mr-2 text-success" fill="currentColor" viewBox="0 0 20 20">
+                                <path fill-rule="evenodd" d="M16.707 5.293a1 1 0 010 1.414l-8 8a1 1 0 01-1.414 0l-4-4a1 1 0 011.414-1.414L8 12.586l7.293-7.293a1 1 0 011.414 0z" clip-rule="evenodd"/>
+                            </svg>
+                            Fitness and stress relief
+                        </li>
+                    </ul>
+
+                    <div class="border-t border-gray-200 pt-4">
+                        <p class="text-sm text-text-secondary mb-2">Tue/Thu 7:30-8:30 PM</p>
+                        <button class="btn-primary w-full">Start Your Journey</button>
+                    </div>
+                </div>
+
+                <!-- Intermediate Adult -->
+                <div class="card group hover:shadow-authority transition-all duration-300">
+                    <div class="overflow-hidden rounded-lg mb-6">
+                        <img src="/image/teen wariours.jpeg" alt="Adult intermediate karate training" class="w-full h-48 object-cover group-hover:scale-105 transition-transform duration-300" loading="lazy" onerror="this.src='https://images.pexels.com/photos/7045715/pexels-photo-7045715.jpeg?auto=compress&cs=tinysrgb&w=800&h=600&dpr=1'; this.onerror=null;" />
+                    </div>
+                    <h3 class="text-xl font-montserrat font-bold mb-3">Intermediate Adult</h3>
+                    <p class="text-text-secondary mb-4">Build on your foundation with advanced techniques, sparring, and deeper martial arts philosophy.</p>
+                    
+                    <ul class="space-y-2 text-sm text-text-secondary mb-6">
+                        <li class="flex items-center">
+                            <svg class="w-4 h-4 mr-2 text-success" fill="currentColor" viewBox="0 0 20 20">
+                                <path fill-rule="evenodd" d="M16.707 5.293a1 1 0 010 1.414l-8 8a1 1 0 01-1.414 0l-4-4a1 1 0 011.414-1.414L8 12.586l7.293-7.293a1 1 0 011.414 0z" clip-rule="evenodd"/>
+                            </svg>
+                            Advanced kata and techniques
+                        </li>
+                        <li class="flex items-center">
+                            <svg class="w-4 h-4 mr-2 text-success" fill="currentColor" viewBox="0 0 20 20">
+                                <path fill-rule="evenodd" d="M16.707 5.293a1 1 0 010 1.414l-8 8a1 1 0 01-1.414 0l-4-4a1 1 0 011.414-1.414L8 12.586l7.293-7.293a1 1 0 011.414 0z" clip-rule="evenodd"/>
+                            </svg>
+                            Controlled sparring practice
+                        </li>
+                        <li class="flex items-center">
+                            <svg class="w-4 h-4 mr-2 text-success" fill="currentColor" viewBox="0 0 20 20">
+                                <path fill-rule="evenodd" d="M16.707 5.293a1 1 0 010 1.414l-8 8a1 1 0 01-1.414 0l-4-4a1 1 0 011.414-1.414L8 12.586l7.293-7.293a1 1 0 011.414 0z" clip-rule="evenodd"/>
+                            </svg>
+                            Black belt preparation
+                        </li>
+                    </ul>
+
+                    <div class="border-t border-gray-200 pt-4">
+                        <p class="text-sm text-text-secondary mb-2">Mon/Wed/Fri 8:45-9:45 PM</p>
+                        <button class="btn-primary w-full">Continue Growing</button>
+                    </div>
+                </div>
+
+                <!-- Advanced Adult -->
+                <div class="card group hover:shadow-authority transition-all duration-300">
+                    <div class="overflow-hidden rounded-lg mb-6">
+                        <img src="/image/student_image.jpeg" alt="Advanced adult karate training" class="w-full h-48 object-cover group-hover:scale-105 transition-transform duration-300" loading="lazy" onerror="this.src='https://images.pixabay.com/photo/2016/11/29/06/18/adult-1867743_960_720.jpg'; this.onerror=null;" />
+                    </div>
+                    <h3 class="text-xl font-montserrat font-bold mb-3">Advanced Adult</h3>
+                    <p class="text-text-secondary mb-4">Master-level training for serious practitioners seeking the highest levels of martial arts excellence.</p>
+                    
+                    <ul class="space-y-2 text-sm text-text-secondary mb-6">
+                        <li class="flex items-center">
+                            <svg class="w-4 h-4 mr-2 text-success" fill="currentColor" viewBox="0 0 20 20">
+                                <path fill-rule="evenodd" d="M16.707 5.293a1 1 0 010 1.414l-8 8a1 1 0 01-1.414 0l-4-4a1 1 0 011.414-1.414L8 12.586l7.293-7.293a1 1 0 011.414 0z" clip-rule="evenodd"/>
+                            </svg>
+                            Master-level techniques
+                        </li>
+                        <li class="flex items-center">
+                            <svg class="w-4 h-4 mr-2 text-success" fill="currentColor" viewBox="0 0 20 20">
+                                <path fill-rule="evenodd" d="M16.707 5.293a1 1 0 010 1.414l-8 8a1 1 0 01-1.414 0l-4-4a1 1 0 011.414-1.414L8 12.586l7.293-7.293a1 1 0 011.414 0z" clip-rule="evenodd"/>
+                            </svg>
+                            Competition preparation
+                        </li>
+                        <li class="flex items-center">
+                            <svg class="w-4 h-4 mr-2 text-success" fill="currentColor" viewBox="0 0 20 20">
+                                <path fill-rule="evenodd" d="M16.707 5.293a1 1 0 010 1.414l-8 8a1 1 0 01-1.414 0l-4-4a1 1 0 011.414-1.414L8 12.586l7.293-7.293a1 1 0 011.414 0z" clip-rule="evenodd"/>
+                            </svg>
+                            Teaching opportunities
+                        </li>
+                    </ul>
+
+                    <div class="border-t border-gray-200 pt-4">
+                        <p class="text-sm text-text-secondary mb-2">Sat 10:00-11:30 AM</p>
+                        <button class="btn-primary w-full">Master Your Art</button>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Specialized Programs Section -->
+    <section class="py-16 bg-surface">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="text-center mb-12">
+                <h2 class="text-3xl md:text-4xl font-montserrat font-bold text-primary mb-4">Specialized Training</h2>
+                <p class="text-text-secondary text-lg max-w-2xl mx-auto">Focused programs for specific goals and interests</p>
+            </div>
+
+            <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6">
+                <!-- Competition Team -->
+                <div class="card text-center group hover:shadow-authority transition-all duration-300">
+                    <div class="w-16 h-16 bg-accent rounded-full flex items-center justify-center mx-auto mb-4">
+                        <svg class="w-8 h-8 text-white" fill="currentColor" viewBox="0 0 20 20">
+                            <path d="M9.049 2.927c.3-.921 1.603-.921 1.902 0l1.07 3.292a1 1 0 00.95.69h3.462c.969 0 1.371 1.24.588 1.81l-2.8 2.034a1 1 0 00-.364 1.118l1.07 3.292c.3.921-.755 1.688-1.54 1.118l-2.8-2.034a1 1 0 00-1.175 0l-2.8 2.034c-.784.57-1.838-.197-1.539-1.118l1.07-3.292a1 1 0 00-.364-1.118L2.98 8.72c-.783-.57-.38-1.81.588-1.81h3.461a1 1 0 00.951-.69l1.07-3.292z"/>
+                        </svg>
+                    </div>
+                    <h3 class="text-lg font-montserrat font-bold mb-3">Competition Team</h3>
+                    <p class="text-text-secondary text-sm mb-4">Elite training for tournament competitors</p>
+                    <ul class="text-xs text-text-secondary mb-4 space-y-1">
+                        <li>• Advanced sparring techniques</li>
+                        <li>• Tournament strategy</li>
+                        <li>• Mental preparation</li>
+                    </ul>
+                    <button class="text-accent font-medium hover:text-red-700 transition-discipline">Learn More</button>
+                </div>
+
+                <!-- Self-Defense -->
+                <div class="card text-center group hover:shadow-authority transition-all duration-300">
+                    <div class="w-16 h-16 bg-success rounded-full flex items-center justify-center mx-auto mb-4">
+                        <svg class="w-8 h-8 text-white" fill="currentColor" viewBox="0 0 20 20">
+                            <path fill-rule="evenodd" d="M3 6a3 3 0 013-3h10a1 1 0 01.8 1.6L14.25 8l2.55 3.4A1 1 0 0116 13H6a1 1 0 00-1 1v3a1 1 0 11-2 0V6z" clip-rule="evenodd"/>
+                        </svg>
+                    </div>
+                    <h3 class="text-lg font-montserrat font-bold mb-3">Self-Defense</h3>
+                    <p class="text-text-secondary text-sm mb-4">Practical protection skills for real situations</p>
+                    <ul class="text-xs text-text-secondary mb-4 space-y-1">
+                        <li>• Situational awareness</li>
+                        <li>• Escape techniques</li>
+                        <li>• Confidence building</li>
+                    </ul>
+                    <button class="text-accent font-medium hover:text-red-700 transition-discipline">Learn More</button>
+                </div>
+
+                <!-- Weapons Training -->
+                <div class="card text-center group hover:shadow-authority transition-all duration-300">
+                    <div class="w-16 h-16 bg-amber-600 rounded-full flex items-center justify-center mx-auto mb-4">
+                        <svg class="w-8 h-8 text-white" fill="currentColor" viewBox="0 0 20 20">
+                            <path fill-rule="evenodd" d="M6.672 1.911a1 1 0 10-1.932.518l.259.966a1 1 0 001.932-.518l-.26-.966zM2.429 4.74a1 1 0 10-.517 1.932l.966.259a1 1 0 00.517-1.932l-.966-.26zm8.814-.569a1 1 0 00-1.415-1.414l-.707.707a1 1 0 101.415 1.415l.707-.708zm-7.071 7.072l.707-.707A1 1 0 003.465 9.12l-.708.707a1 1 0 001.415 1.415zm3.2-5.171a1 1 0 00-1.3 1.3l4 10a1 1 0 001.823.075l1.38-2.759 3.018 3.02a1 1 0 001.414-1.415l-3.019-3.02 2.76-1.379a1 1 0 00-.076-1.822l-10-4z" clip-rule="evenodd"/>
+                        </svg>
+                    </div>
+                    <h3 class="text-lg font-montserrat font-bold mb-3">Weapons Training</h3>
+                    <p class="text-text-secondary text-sm mb-4">Traditional weapons forms and techniques</p>
+                    <ul class="text-xs text-text-secondary mb-4 space-y-1">
+                        <li>• Bo staff and nunchaku</li>
+                        <li>• Sword forms (kata)</li>
+                        <li>• Traditional discipline</li>
+                    </ul>
+                    <button class="text-accent font-medium hover:text-red-700 transition-discipline">Learn More</button>
+                </div>
+
+                <!-- Private Lessons -->
+                <div class="card text-center group hover:shadow-authority transition-all duration-300">
+                    <div class="w-16 h-16 bg-primary rounded-full flex items-center justify-center mx-auto mb-4">
+                        <svg class="w-8 h-8 text-white" fill="currentColor" viewBox="0 0 20 20">
+                            <path d="M10 9a3 3 0 100-6 3 3 0 000 6zm-7 9a7 7 0 1114 0H3z"/>
+                        </svg>
+                    </div>
+                    <h3 class="text-lg font-montserrat font-bold mb-3">Private Lessons</h3>
+                    <p class="text-text-secondary text-sm mb-4">One-on-one instruction tailored to your goals</p>
+                    <ul class="text-xs text-text-secondary mb-4 space-y-1">
+                        <li>• Personalized curriculum</li>
+                        <li>• Flexible scheduling</li>
+                        <li>• Accelerated progress</li>
+                    </ul>
+                    <button class="text-accent font-medium hover:text-red-700 transition-discipline">Learn More</button>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Family Programs Section -->
+    <section class="py-16 bg-white">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="grid grid-cols-1 lg:grid-cols-2 gap-12 items-center">
+                <div>
+                    <h2 class="text-3xl md:text-4xl font-montserrat font-bold text-primary mb-6">Family Training Programs</h2>
+                    <p class="text-text-secondary text-lg mb-6">Train together, grow together. Our family programs create stronger bonds through shared discipline and achievement.</p>
+                    
+                    <div class="space-y-6">
+                        <div class="flex items-start">
+                            <div class="w-12 h-12 bg-accent rounded-full flex items-center justify-center mr-4 flex-shrink-0">
+                                <svg class="w-6 h-6 text-white" fill="currentColor" viewBox="0 0 20 20">
+                                    <path d="M9 6a3 3 0 11-6 0 3 3 0 016 0zM17 6a3 3 0 11-6 0 3 3 0 016 0zM12.93 17c.046-.327.07-.66.07-1a6.97 6.97 0 00-1.5-4.33A5 5 0 0119 16v1h-6.07zM6 11a5 5 0 015 5v1H1v-1a5 5 0 015-5z"/>
+                                </svg>
+                            </div>
+                            <div>
+                                <h3 class="font-montserrat font-semibold text-lg mb-2">Parent & Child Classes</h3>
+                                <p class="text-text-secondary">Special classes designed for parents and children to train side by side, building trust and communication.</p>
+                            </div>
+                        </div>
+
+                        <div class="flex items-start">
+                            <div class="w-12 h-12 bg-success rounded-full flex items-center justify-center mr-4 flex-shrink-0">
+                                <svg class="w-6 h-6 text-white" fill="currentColor" viewBox="0 0 20 20">
+                                    <path fill-rule="evenodd" d="M10 18a8 8 0 100-16 8 8 0 000 16zm3.707-9.293a1 1 0 00-1.414-1.414L9 10.586 7.707 9.293a1 1 0 00-1.414 1.414l2 2a1 1 0 001.414 0l4-4z" clip-rule="evenodd"/>
+                                </svg>
+                            </div>
+                            <div>
+                                <h3 class="font-montserrat font-semibold text-lg mb-2">Family Discounts</h3>
+                                <p class="text-text-secondary">Significant savings when multiple family members train together, making martial arts accessible for everyone.</p>
+                            </div>
+                        </div>
+
+                        <div class="flex items-start">
+                            <div class="w-12 h-12 bg-amber-600 rounded-full flex items-center justify-center mr-4 flex-shrink-0">
+                                <svg class="w-6 h-6 text-white" fill="currentColor" viewBox="0 0 20 20">
+                                    <path d="M3 4a1 1 0 011-1h12a1 1 0 011 1v2a1 1 0 01-1 1H4a1 1 0 01-1-1V4zM3 10a1 1 0 011-1h6a1 1 0 011 1v6a1 1 0 01-1 1H4a1 1 0 01-1-1v-6zM14 9a1 1 0 00-1 1v6a1 1 0 001 1h2a1 1 0 001-1v-6a1 1 0 00-1-1h-2z"/>
+                                </svg>
+                            </div>
+                            <div>
+                                <h3 class="font-montserrat font-semibold text-lg mb-2">Flexible Scheduling</h3>
+                                <p class="text-text-secondary">Multiple class times to accommodate busy family schedules, with make-up classes available.</p>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="mt-8">
+                        <button class="btn-primary mr-4">Book Family Trial</button>
+                        <a href="contact.html" class="text-accent font-medium hover:text-red-700 transition-discipline">Learn More About Family Programs</a>
+                    </div>
+                </div>
+
+                <div>
+                    <img src="/image/Dojo_de_karate.png" alt="Family karate training together" class="w-full h-96 object-cover rounded-lg shadow-discipline" loading="lazy" onerror="this.src='https://images.pixabay.com/photo/2017/08/06/12/52/people-2592247_960_720.jpg'; this.onerror=null;" />
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Program Comparison Table -->
+    <section class="py-16 bg-surface">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="text-center mb-12">
+                <h2 class="text-3xl md:text-4xl font-montserrat font-bold text-primary mb-4">Compare Programs</h2>
+                <p class="text-text-secondary text-lg">Find the perfect fit for your goals and schedule</p>
+            </div>
+
+            <div class="overflow-x-auto">
+                <table class="w-full bg-white rounded-lg shadow-discipline">
+                    <thead class="bg-primary text-white">
+                        <tr>
+                            <th class="px-6 py-4 text-left font-montserrat font-semibold">Program</th>
+                            <th class="px-6 py-4 text-center font-montserrat font-semibold">Age Group</th>
+                            <th class="px-6 py-4 text-center font-montserrat font-semibold">Classes/Week</th>
+                            <th class="px-6 py-4 text-center font-montserrat font-semibold">Duration</th>
+                            <th class="px-6 py-4 text-center font-montserrat font-semibold">Focus</th>
+                            <th class="px-6 py-4 text-center font-montserrat font-semibold">Action</th>
+                        </tr>
+                    </thead>
+                    <tbody class="divide-y divide-gray-200">
+                        <tr class="hover:bg-gray-50 transition-discipline">
+                            <td class="px-6 py-4 font-montserrat font-semibold">Little Dragons</td>
+                            <td class="px-6 py-4 text-center">4-6</td>
+                            <td class="px-6 py-4 text-center">2</td>
+                            <td class="px-6 py-4 text-center">30 min</td>
+                            <td class="px-6 py-4 text-center">Fun & Character</td>
+                            <td class="px-6 py-4 text-center">
+                                <button class="text-accent font-medium hover:text-red-700 transition-discipline">Try Free</button>
+                            </td>
+                        </tr>
+                        <tr class="hover:bg-gray-50 transition-discipline">
+                            <td class="px-6 py-4 font-montserrat font-semibold">Young Warriors</td>
+                            <td class="px-6 py-4 text-center">7-12</td>
+                            <td class="px-6 py-4 text-center">3</td>
+                            <td class="px-6 py-4 text-center">60 min</td>
+                            <td class="px-6 py-4 text-center">Discipline & Skills</td>
+                            <td class="px-6 py-4 text-center">
+                                <button class="text-accent font-medium hover:text-red-700 transition-discipline">Try Free</button>
+                            </td>
+                        </tr>
+                        <tr class="hover:bg-gray-50 transition-discipline">
+                            <td class="px-6 py-4 font-montserrat font-semibold">Teen Warriors</td>
+                            <td class="px-6 py-4 text-center">13-17</td>
+                            <td class="px-6 py-4 text-center">3</td>
+                            <td class="px-6 py-4 text-center">60 min</td>
+                            <td class="px-6 py-4 text-center">Leadership & Advanced</td>
+                            <td class="px-6 py-4 text-center">
+                                <button class="text-accent font-medium hover:text-red-700 transition-discipline">Try Free</button>
+                            </td>
+                        </tr>
+                        <tr class="hover:bg-gray-50 transition-discipline">
+                            <td class="px-6 py-4 font-montserrat font-semibold">Adult Beginner</td>
+                            <td class="px-6 py-4 text-center">18+</td>
+                            <td class="px-6 py-4 text-center">2</td>
+                            <td class="px-6 py-4 text-center">60 min</td>
+                            <td class="px-6 py-4 text-center">Fitness & Basics</td>
+                            <td class="px-6 py-4 text-center">
+                                <button class="text-accent font-medium hover:text-red-700 transition-discipline">Try Free</button>
+                            </td>
+                        </tr>
+                        <tr class="hover:bg-gray-50 transition-discipline">
+                            <td class="px-6 py-4 font-montserrat font-semibold">Adult Advanced</td>
+                            <td class="px-6 py-4 text-center">18+</td>
+                            <td class="px-6 py-4 text-center">3-4</td>
+                            <td class="px-6 py-4 text-center">75 min</td>
+                            <td class="px-6 py-4 text-center">Mastery & Competition</td>
+                            <td class="px-6 py-4 text-center">
+                                <button class="text-accent font-medium hover:text-red-700 transition-discipline">Try Free</button>
+                            </td>
+                        </tr>
+                    </tbody>
+                </table>
+            </div>
+        </div>
+    </section>
+
+    <!-- CTA Section -->
+    <section class="py-16 bg-primary text-white">
+        <div class="max-w-4xl mx-auto text-center px-4 sm:px-6 lg:px-8">
+            <h2 class="text-3xl md:text-4xl font-montserrat font-bold mb-6">Ready to Start Your Journey?</h2>
+            <p class="text-xl mb-8 text-gray-200">Every expert was once a beginner. Every black belt was once a white belt. Your transformation starts with a single step.</p>
+            <div class="flex flex-col sm:flex-row gap-4 justify-center items-center">
+                <button class="bg-accent text-white px-8 py-4 rounded-lg font-montserrat font-semibold text-lg hover:bg-red-700 transition-all duration-300 transform hover:scale-105">
+                    Book Your Free Trial
+                </button>
+                <a href="contact.html" class="text-white border-2 border-white px-8 py-4 rounded-lg font-montserrat font-semibold hover:bg-white hover:text-primary transition-all duration-300">
+                    Visit Our Dojo
+                </a>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="bg-gray-900 text-white py-12">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="grid grid-cols-1 md:grid-cols-4 gap-8">
+                <!-- Logo and Description -->
+                <div class="col-span-1 md:col-span-2">
+                    <div class="flex items-center mb-4">
+                        <svg class="h-10 w-10 text-accent" viewBox="0 0 40 40" fill="currentColor">
+                            <path d="M20 2L35 10v20L20 38L5 30V10L20 2z"/>
+                            <path d="M20 8L28 12v16L20 32L12 28V12L20 8z" fill="white"/>
+                            <circle cx="20" cy="20" r="4" fill="currentColor"/>
+                        </svg>
+                        <div class="ml-3">
+                            <h3 class="text-xl font-montserrat font-bold">Karate Dojo Pro</h3>
+                            <p class="text-sm text-gray-400">Building Warriors of Character</p>
+                        </div>
+                    </div>
+                    <p class="text-gray-400 mb-4">More than martial arts. We develop discipline, respect, and excellence in every student, creating warriors of character who excel in all aspects of life.</p>
+                    <div class="flex space-x-4">
+                        <a href="javascript:void(0)" class="text-gray-400 hover:text-accent transition-discipline">
+                            <svg class="w-6 h-6" fill="currentColor" viewBox="0 0 24 24">
+                                <path d="M24 4.557c-.883.392-1.832.656-2.828.775 1.017-.609 1.798-1.574 2.165-2.724-.951.564-2.005.974-3.127 1.195-.897-.957-2.178-1.555-3.594-1.555-3.179 0-5.515 2.966-4.797 6.045-4.091-.205-7.719-2.165-10.148-5.144-1.29 2.213-.669 5.108 1.523 6.574-.806-.026-1.566-.247-2.229-.616-.054 2.281 1.581 4.415 3.949 4.89-.693.188-1.452.232-2.224.084.626 1.956 2.444 3.379 4.6 3.419-2.07 1.623-4.678 2.348-7.29 2.04 2.179 1.397 4.768 2.212 7.548 2.212 9.142 0 14.307-7.721 13.995-14.646.962-.695 1.797-1.562 2.457-2.549z"/>
+                            </svg>
+                        </a>
+                        <a href="javascript:void(0)" class="text-gray-400 hover:text-accent transition-discipline">
+                            <svg class="w-6 h-6" fill="currentColor" viewBox="0 0 24 24">
+                                <path d="M22.46 6c-.77.35-1.6.58-2.46.69.88-.53 1.56-1.37 1.88-2.38-.83.5-1.75.85-2.72 1.05C18.37 4.5 17.26 4 16 4c-2.35 0-4.27 1.92-4.27 4.29 0 .34.04.67.11.98C8.28 9.09 5.11 7.38 3 4.79c-.37.63-.58 1.37-.58 2.15 0 1.49.75 2.81 1.91 3.56-.71 0-1.37-.2-1.95-.5v.03c0 2.08 1.48 3.82 3.44 4.21a4.22 4.22 0 0 1-1.93.07 4.28 4.28 0 0 0 4 2.98 8.521 8.521 0 0 1-5.33 1.84c-.34 0-.68-.02-1.02-.06C3.44 20.29 5.7 21 8.12 21 16 21 20.33 14.46 20.33 8.79c0-.19 0-.37-.01-.56.84-.6 1.56-1.36 2.14-2.23z"/>
+                            </svg>
+                        </a>
+                        <a href="javascript:void(0)" class="text-gray-400 hover:text-accent transition-discipline">
+                            <svg class="w-6 h-6" fill="currentColor" viewBox="0 0 24 24">
+                                <path d="M12.017 0C5.396 0 .029 5.367.029 11.987c0 5.079 3.158 9.417 7.618 11.174-.105-.949-.199-2.403.041-3.439.219-.937 1.406-5.957 1.406-5.957s-.359-.72-.359-1.781c0-1.663.967-2.911 2.168-2.911 1.024 0 1.518.769 1.518 1.688 0 1.029-.653 2.567-.992 3.992-.285 1.193.6 2.165 1.775 2.165 2.128 0 3.768-2.245 3.768-5.487 0-2.861-2.063-4.869-5.008-4.869-3.41 0-5.409 2.562-5.409 5.199 0 1.033.394 2.143.889 2.741.097.118.112.222.085.343-.09.375-.293 1.199-.334 1.363-.053.225-.172.271-.402.165-1.495-.69-2.433-2.878-2.433-4.646 0-3.776 2.748-7.252 7.92-7.252 4.158 0 7.392 2.967 7.392 6.923 0 4.135-2.607 7.462-6.233 7.462-1.214 0-2.357-.629-2.75-1.378l-.748 2.853c-.271 1.043-1.002 2.35-1.492 3.146C9.57 23.812 10.763 24.009 12.017 24.009c6.624 0 11.99-5.367 11.99-11.988C24.007 5.367 18.641.001.012.001z"/>
+                            </svg>
+                        </a>
+                        <a href="javascript:void(0)" class="text-gray-400 hover:text-accent transition-discipline">
+                            <svg class="w-6 h-6" fill="currentColor" viewBox="0 0 24 24">
+                                <path d="M12 2.163c3.204 0 3.584.012 4.85.07 3.252.148 4.771 1.691 4.919 4.919.058 1.265.069 1.645.069 4.849 0 3.205-.012 3.584-.069 4.849-.149 3.225-1.664 4.771-4.919 4.919-1.266.058-1.644.07-4.85.07-3.204 0-3.584-.012-4.849-.07-3.26-.149-4.771-1.699-4.919-4.92-.058-1.265-.07-1.644-.07-4.849 0-3.204.013-3.583.07-4.849.149-3.227 1.664-4.771 4.919-4.919 1.266-.057 1.645-.069 4.849-.069zm0-2.163c-3.259 0-3.667.014-4.947.072-4.358.2-6.78 2.618-6.98 6.98-.059 1.281-.073 1.689-.073 4.948 0 3.259.014 3.668.072 4.948.2 4.358 2.618 6.78 6.98 6.98 1.281.058 1.689.072 4.948.072 3.259 0 3.668-.014 4.948-.072 4.354-.2 6.782-2.618 6.979-6.98.059-1.28.073-1.689.073-4.948 0-3.259-.014-3.667-.072-4.947-.196-4.354-2.617-6.78-6.979-6.98-1.281-.059-1.69-.073-4.949-.073zm0 5.838c-3.403 0-6.162 2.759-6.162 6.162s2.759 6.163 6.162 6.163 6.162-2.759 6.162-6.163c0-3.403-2.759-6.162-6.162-6.162zm0 10.162c-2.209 0-4-1.79-4-4 0-2.209 1.791-4 4-4s4 1.791 4 4c0 2.21-1.791 4-4 4zm6.406-11.845c-.796 0-1.441.645-1.441 1.44s.645 1.44 1.441 1.44c.795 0 1.439-.645 1.439-1.44s-.644-1.44-1.439-1.44z"/>
+                            </svg>
+                        </a>
+                    </div>
+                </div>
+
+                <!-- Quick Links -->
+                <div>
+                    <h4 class="text-lg font-montserrat font-semibold mb-4">Quick Links</h4>
+                    <ul class="space-y-2">
+                        <li><a href="homepage.html" class="text-gray-400 hover:text-accent transition-discipline">Home</a></li>
+                        <li><a href="about.html" class="text-gray-400 hover:text-accent transition-discipline">About Us</a></li>
+                        <li><a href="gallery.html" class="text-gray-400 hover:text-accent transition-discipline">Gallery</a></li>
+                        <li><a href="membership.html" class="text-gray-400 hover:text-accent transition-discipline">Membership</a></li>
+                        <li><a href="contact.html" class="text-gray-400 hover:text-accent transition-discipline">Contact</a></li>
+                    </ul>
+                </div>
+
+                <!-- Contact Info -->
+                <div>
+                    <h4 class="text-lg font-montserrat font-semibold mb-4">Contact Info</h4>
+                    <ul class="space-y-2 text-gray-400">
+                        <li class="flex items-center">
+                            <svg class="w-5 h-5 mr-2" fill="currentColor" viewBox="0 0 20 20">
+                                <path fill-rule="evenodd" d="M5.05 4.05a7 7 0 119.9 9.9L10 18.9l-4.95-4.95a7 7 0 010-9.9zM10 11a2 2 0 100-4 2 2 0 000 4z" clip-rule="evenodd"/>
+                            </svg>
+                            123 Warrior Way, Dojo City, DC 12345
+                        </li>
+                        <li class="flex items-center">
+                            <svg class="w-5 h-5 mr-2" fill="currentColor" viewBox="0 0 20 20">
+                                <path d="M2 3a1 1 0 011-1h2.153a1 1 0 01.986.836l.74 4.435a1 1 0 01-.54 1.06l-1.548.773a11.037 11.037 0 006.105 6.105l.774-1.548a1 1 0 011.059-.54l4.435.74a1 1 0 01.836.986V17a1 1 0 01-1 1h-2C7.82 18 2 12.18 2 5V3z"/>
+                            </svg>
+                            (555) 123-DOJO
+                        </li>
+                        <li class="flex items-center">
+                            <svg class="w-5 h-5 mr-2" fill="currentColor" viewBox="0 0 20 20">
+                                <path d="M2.003 5.884L10 9.882l7.997-3.998A2 2 0 0016 4H4a2 2 0 00-1.997 1.884z"/>
+                                <path d="M18 8.118l-8 4-8-4V14a2 2 0 002 2h12a2 2 0 002-2V8.118z"/>
+                            </svg>
+                            info@karatedojopro.com
+                        </li>
+                    </ul>
+                </div>
+            </div>
+
+            <div class="border-t border-gray-800 mt-8 pt-8 text-center text-gray-400">
+                <p>&copy; 2025 Karate Dojo Pro. All Rights Reserved. Building Warriors of Character.</p>
+            </div>
+        </div>
+    </footer>
+
+    <!-- JavaScript -->
+    <script>
+        // Mobile menu toggle
+        const mobileMenuButton = document.getElementById('mobile-menu-button');
+        const mobileMenu = document.getElementById('mobile-menu');
+
+        mobileMenuButton.addEventListener('click', () => {
+            mobileMenu.classList.toggle('hidden');
+        });
+
+        // Program Finder Logic
+        const programFinderBtn = document.getElementById('program-finder-btn');
+        const programFinder = document.getElementById('program-finder');
+        const finderSteps = document.querySelectorAll('.finder-step');
+        const ageOptions = document.querySelectorAll('.age-option');
+        const experienceOptions = document.querySelectorAll('.experience-option');
+        const restartBtn = document.getElementById('restart-finder');
+
+        let selectedAge = '';
+        let selectedExperience = '';
+
+        // Program recommendations based on selections
+        const programRecommendations = {
+            'kids-beginner': {
+                title: 'Little Dragons Program',
+                description: 'Perfect for young beginners! Fun, engaging classes that build character and basic martial arts skills.',
+                schedule: 'Tue/Thu 4:00-4:30 PM',
+                instructor: 'Sensei Maria'
+            },
+            'kids-some': {
+                title: 'Young Warriors Program',
+                description: 'Ideal for kids with some experience. Structured training with belt progression and leadership opportunities.',
+                schedule: 'Mon/Wed/Fri 5:00-6:00 PM',
+                instructor: 'Sensei David'
+            },
+            'teen-beginner': {
+                title: 'Teen Warriors - Beginner Track',
+                description: 'Designed for teenage beginners. Leadership development with age-appropriate martial arts training.',
+                schedule: 'Mon/Wed/Fri 6:15-7:15 PM',
+                instructor: 'Sensei Michael'
+            },
+            'teen-experienced': {
+                title: 'Teen Warriors - Advanced Track',
+                description: 'Advanced techniques and competition preparation for experienced teen martial artists.',
+                schedule: 'Mon/Wed/Fri 6:15-7:15 PM + Sat Competition Training',
+                instructor: 'Sensei Michael'
+            },
+            'adult-beginner': {
+                title: 'Adult Beginner Program',
+                description: 'Perfect for adult beginners. Supportive environment focusing on fitness, stress relief, and personal growth.',
+                schedule: 'Tue/Thu 7:30-8:30 PM',
+                instructor: 'Sensei David'
+            },
+            'adult-experienced': {
+                title: 'Adult Advanced Program',
+                description: 'Master-level training for serious practitioners seeking the highest levels of martial arts excellence.',
+                schedule: 'Mon/Wed/Fri 8:45-9:45 PM + Sat 10:00-11:30 AM',
+                instructor: 'Sensei Michael'
+            },
+            'family-beginner': {
+                title: 'Family Training Program',
+                description: 'Special classes for families to train together, building stronger bonds through shared discipline.',
+                schedule: 'Sat 9:00-10:00 AM Family Classes',
+                instructor: 'Sensei Maria & Sensei David'
+            }
+        };
+
+        programFinderBtn.addEventListener('click', () => {
+            programFinder.scrollIntoView({ behavior: 'smooth' });
+        });
+
+        // Age selection
+        ageOptions.forEach(option => {
+            option.addEventListener('click', () => {
+                selectedAge = option.dataset.age;
+                
+                // Visual feedback
+                ageOptions.forEach(opt => opt.classList.remove('border-accent', 'bg-red-50'));
+                option.classList.add('border-accent', 'bg-red-50');
+                
+                // Move to next step
+                setTimeout(() => {
+                    finderSteps[0].classList.add('hidden');
+                    finderSteps[1].classList.remove('hidden');
+                }, 300);
+            });
+        });
+
+        // Experience selection
+        experienceOptions.forEach(option => {
+            option.addEventListener('click', () => {
+                selectedExperience = option.dataset.experience;
+                
+                // Visual feedback
+                experienceOptions.forEach(opt => opt.classList.remove('border-accent', 'bg-red-50'));
+                option.classList.add('border-accent', 'bg-red-50');
+                
+                // Generate recommendation
+                setTimeout(() => {
+                    showRecommendation();
+                    finderSteps[1].classList.add('hidden');
+                    finderSteps[2].classList.remove('hidden');
+                }, 300);
+            });
+        });
+
+        function showRecommendation() {
+            const key = `${selectedAge}-${selectedExperience}`;
+            const recommendation = programRecommendations[key] || programRecommendations[`${selectedAge}-beginner`];
+            
+            const resultsContainer = document.getElementById('recommended-program');
+            resultsContainer.innerHTML = `
+                <h4 class="text-xl font-montserrat font-bold mb-3">${recommendation.title}</h4>
+                <p class="text-text-secondary mb-4">${recommendation.description}</p>
+                <div class="grid grid-cols-1 md:grid-cols-2 gap-4 text-sm">
+                    <div>
+                        <p class="font-medium text-text-primary">Schedule:</p>
+                        <p class="text-text-secondary">${recommendation.schedule}</p>
+                    </div>
+                    <div>
+                        <p class="font-medium text-text-primary">Instructor:</p>
+                        <p class="text-text-secondary">${recommendation.instructor}</p>
+                    </div>
+                </div>
+            `;
+        }
+
+        // Restart finder
+        restartBtn.addEventListener('click', () => {
+            selectedAge = '';
+            selectedExperience = '';
+            
+            // Reset visual states
+            ageOptions.forEach(opt => opt.classList.remove('border-accent', 'bg-red-50'));
+            experienceOptions.forEach(opt => opt.classList.remove('border-accent', 'bg-red-50'));
+            
+            // Reset steps
+            finderSteps.forEach(step => step.classList.add('hidden'));
+            finderSteps[0].classList.remove('hidden');
+        });
+
+        // Smooth scrolling for anchor links
+        document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+            anchor.addEventListener('click', function (e) {
+                e.preventDefault();
+                const target = document.querySelector(this.getAttribute('href'));
+                if (target) {
+                    target.scrollIntoView({
+                        behavior: 'smooth',
+                        block: 'start'
+                    });
+                }
+            });
+        });
+
+        // Navbar background on scroll
+        window.addEventListener('scroll', () => {
+            const nav = document.querySelector('nav');
+            if (window.scrollY > 50) {
+                nav.classList.add('bg-white/98');
+                nav.classList.remove('bg-white/95');
+            } else {
+                nav.classList.add('bg-white/95');
+                nav.classList.remove('bg-white/98');
+            }
+        });
+
+        // Book trial button functionality
+        document.querySelectorAll('.btn-primary, button:contains("Book"), button:contains("Try"), button:contains("Start")').forEach(button => {
+            button.addEventListener('click', () => {
+                // In a real application, this would open a booking modal or redirect to booking page
+                alert('Booking system would open here. Contact us at (555) 123-DOJO to schedule your free trial!');
+            });
+        });
+
+        // Intersection Observer for animations
+        const observerOptions = {
+            threshold: 0.1,
+            rootMargin: '0px 0px -50px 0px'
+        };
+
+        const observer = new IntersectionObserver((entries) => {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) {
+                    entry.target.classList.add('section-reveal');
+                }
+            });
+        }, observerOptions);
+
+        // Observe all sections for animations
+        document.querySelectorAll('section').forEach(section => {
+            observer.observe(section);
+        });
+    </script>
+<script id="dhws-dataInjector" src="../public/dhws-data-injector.js"></script>
+</body>
+</html>

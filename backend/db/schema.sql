@@ -7,6 +7,7 @@ CREATE TABLE IF NOT EXISTS students (
     name VARCHAR(100) NOT NULL,
     email VARCHAR(100) UNIQUE,
     phone VARCHAR(20),
+    branch VARCHAR(50) NOT NULL,
     course VARCHAR(50) NOT NULL,
     age INTEGER,
     belt_level VARCHAR(30),
@@ -46,3 +47,4 @@ CREATE INDEX IF NOT EXISTS idx_attendance_student ON attendance(student_id);
 CREATE INDEX IF NOT EXISTS idx_fees_student ON fees(student_id);
 CREATE INDEX IF NOT EXISTS idx_fees_due_date ON fees(due_date);
 CREATE INDEX IF NOT EXISTS idx_students_course ON students(course);
+CREATE INDEX IF NOT EXISTS idx_students_branch ON students(branch);

@@ -21,7 +21,10 @@
   "scripts": {
     "build:css": "npx @dhiwise/component-tagger && npx tailwindcss -i ./css/tailwind.css -o ./css/main.css",
     "watch:css": "npx @dhiwise/component-tagger && npx tailwindcss -i ./css/tailwind.css -o ./css/main.css --watch",
-    "dev": "npm run watch:css"
+    "dev": "npm run watch:css",
+    "start": "node production-server.js",
+    "start:backend": "node backend/server.js",
+    "start:frontend": "npx http-server . -p 5000 -a 0.0.0.0 --cors"
   },
   "author": "",
   "license": "MIT",

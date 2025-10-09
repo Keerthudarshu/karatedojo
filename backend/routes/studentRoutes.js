@@ -27,7 +27,7 @@ const generateStudentId = async (branch) => {
   const prefix = branchPrefixes[branch] || branch.toLowerCase().replace(/\s+/g, '');
   
   const result = await query(
-    `SELECT student_id FROM students WHERE student_id LIKE $1 ORDER BY student_id DESC LIMIT 1`,
+    `SELECT student_id FROM students WHERE student_id LIKE ? ORDER BY student_id DESC LIMIT 1`,
     [`${prefix}-%`]
   );
   
@@ -43,7 +43,24 @@ const generateStudentId = async (branch) => {
 
 router.post('/', upload.single('photo'), async (req, res) => {
   try {
-    const { name, email, phone, branch, course, age, belt_level } = req.body;
+    let { name, email, phone, branch, course, age, belt_level } = req.body;
+    
+    // Convert undefined values to null
+    name = name || null;
+    email = email || null;
+    phone = phone || null;
+    branch = branch || null;
+    course = course || null;
+    age = age ? parseInt(age) : null;
+    belt_level = belt_level || null;
+    
+    // Validate required fields
+    if (!name || !branch || !course) {
+      return res.status(400).json({ 
+        success: false, 
+        error: 'Name, branch, and course are required fields' 
+      });
+    }
     
     const student_id = await generateStudentId(branch);
     
@@ -54,19 +71,23 @@ router.post('/', upload.single('photo'), async (req, res) => {
     
     const result = await query(
       `INSERT INTO students (student_id, name, email, phone, branch, course, age, belt_level, photo_url, qr_code)
-       VALUES ($1, $2, $3, $4, $5, $6, $7, $8, $9, $10)
-       RETURNING *`,
+       VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?)`,
       [student_id, name, email, phone, branch, course, age, belt_level, photo_url, qrCodeDataUrl]
     );
+    
+    const newStudent = {
+      id: result.insertId,
+      student_id, name, email, phone, branch, course, age, belt_level, photo_url, qr_code: qrCodeDataUrl
+    };
     
     res.status(201).json({ 
       success: true, 
       message: 'Student registered successfully', 
-      student: result.rows[0] 
+      student: newStudent 
     });
   } catch (error) {
     console.error('Error creating student:', error);
-    res.status(500).json({ success: false, message: error.message });
+    res.status(500).json({ success: false, error: error.message });
   }
 });
 
@@ -78,12 +99,12 @@ router.get('/', async (req, res) => {
     const conditions = [];
     
     if (course) {
-      conditions.push(`course = $${params.length + 1}`);
+      conditions.push(`course = ?`);
       params.push(course);
     }
     
     if (branch) {
-      conditions.push(`branch = $${params.length + 1}`);
+      conditions.push(`branch = ?`);
       params.push(branch);
     }
     
@@ -104,7 +125,7 @@ router.get('/', async (req, res) => {
 router.get('/:student_id', async (req, res) => {
   try {
     const { student_id } = req.params;
-    const result = await query('SELECT * FROM students WHERE student_id = $1', [student_id]);
+    const result = await query('SELECT * FROM students WHERE student_id = ?', [student_id]);
     
     if (result.rows.length === 0) {
       return res.status(404).json({ success: false, message: 'Student not found' });
@@ -120,7 +141,7 @@ router.get('/:student_id', async (req, res) => {
 router.delete('/:student_id', async (req, res) => {
   try {
     const { student_id } = req.params;
-    await query('DELETE FROM students WHERE student_id = $1', [student_id]);
+    await query('DELETE FROM students WHERE student_id = ?', [student_id]);
     res.json({ success: true, message: 'Student deleted successfully' });
   } catch (error) {
     console.error('Error deleting student:', error);

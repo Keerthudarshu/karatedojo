@@ -6,20 +6,38 @@ router.post('/', async (req, res) => {
   try {
     const { student_id, amount, due_date, month, year } = req.body;
     
-    const result = await query(
-      `INSERT INTO fees (student_id, amount, due_date, month, year)
-       VALUES ($1, $2, $3, $4, $5)
-       ON CONFLICT (student_id, month, year) DO UPDATE
-       SET amount = $2, due_date = $3
-       RETURNING *`,
-      [student_id, amount, due_date, month, year]
+    // Check if fee already exists
+    const existing = await query(
+      'SELECT * FROM fees WHERE student_id = ? AND month = ? AND year = ?',
+      [student_id, month, year]
     );
     
-    res.status(201).json({ 
-      success: true, 
-      message: 'Fee record created successfully', 
-      fee: result.rows[0] 
-    });
+    if (existing.rows.length > 0) {
+      // Update existing fee
+      const result = await query(
+        'UPDATE fees SET amount = ?, due_date = ? WHERE student_id = ? AND month = ? AND year = ?',
+        [amount, due_date, student_id, month, year]
+      );
+      
+      res.json({ 
+        success: true, 
+        message: 'Fee record updated successfully', 
+        fee: { student_id, amount, due_date, month, year }
+      });
+    } else {
+      // Create new fee
+      const result = await query(
+        `INSERT INTO fees (student_id, amount, due_date, month, year)
+         VALUES (?, ?, ?, ?, ?)`,
+        [student_id, amount, due_date, month, year]
+      );
+      
+      res.status(201).json({ 
+        success: true, 
+        message: 'Fee record created successfully', 
+        fee: { id: result.insertId, student_id, amount, due_date, month, year }
+      });
+    }
   } catch (error) {
     console.error('Error creating fee:', error);
     res.status(500).json({ success: false, message: error.message });
@@ -31,16 +49,14 @@ router.put('/:id/pay', async (req, res) => {
     const { id } = req.params;
     
     const result = await query(
-      `UPDATE fees SET paid = true, paid_date = CURRENT_TIMESTAMP
-       WHERE id = $1
-       RETURNING *`,
+      `UPDATE fees SET paid = true, paid_date = NOW()
+       WHERE id = ?`,
       [id]
     );
     
     res.json({ 
       success: true, 
-      message: 'Fee marked as paid', 
-      fee: result.rows[0] 
+      message: 'Fee marked as paid'
     });
   } catch (error) {
     console.error('Error updating fee:', error);
@@ -50,20 +66,30 @@ router.put('/:id/pay', async (req, res) => {
 
 router.get('/', async (req, res) => {
   try {
-    const { student_id, unpaid } = req.query;
+    const { student_id, unpaid, course, branch } = req.query;
     
-    let sql = `SELECT f.*, s.name, s.course FROM fees f
+    let sql = `SELECT f.*, s.name, s.course, s.branch FROM fees f
                JOIN students s ON f.student_id = s.student_id`;
     let params = [];
     const conditions = [];
     
     if (student_id) {
-      conditions.push(`f.student_id = $${params.length + 1}`);
+      conditions.push(`f.student_id = ?`);
       params.push(student_id);
     }
     
     if (unpaid === 'true') {
       conditions.push('f.paid = false');
+    }
+    
+    if (course) {
+      conditions.push('s.course = ?');
+      params.push(course);
+    }
+    
+    if (branch) {
+      conditions.push('s.branch = ?');
+      params.push(branch);
     }
     
     if (conditions.length > 0) {
@@ -82,15 +108,27 @@ router.get('/', async (req, res) => {
 
 router.get('/alerts', async (req, res) => {
   try {
+    const { course, branch } = req.query;
     const today = new Date().toISOString().split('T')[0];
     
-    const result = await query(
-      `SELECT f.*, s.name, s.email, s.phone, s.course FROM fees f
-       JOIN students s ON f.student_id = s.student_id
-       WHERE f.paid = false AND f.due_date < $1
-       ORDER BY f.due_date ASC`,
-      [today]
-    );
+    let sql = `SELECT f.*, s.name, s.email, s.phone, s.course, s.branch FROM fees f
+               JOIN students s ON f.student_id = s.student_id
+               WHERE f.paid = false AND f.due_date < ?`;
+    let params = [today];
+    
+    if (course) {
+      sql += ' AND s.course = ?';
+      params.push(course);
+    }
+    
+    if (branch) {
+      sql += ' AND s.branch = ?';
+      params.push(branch);
+    }
+    
+    sql += ' ORDER BY f.due_date ASC';
+    
+    const result = await query(sql, params);
     
     res.json({ 
       success: true, 
@@ -114,14 +152,24 @@ router.post('/generate-monthly', async (req, res) => {
     
     for (const student of students.rows) {
       try {
-        await query(
-          `INSERT INTO fees (student_id, amount, due_date, month, year)
-           VALUES ($1, $2, $3, $4, $5)
-           ON CONFLICT (student_id, month, year) DO NOTHING`,
-          [student.student_id, amount, due_date, month, year]
+        // Check if fee already exists
+        const existing = await query(
+          'SELECT * FROM fees WHERE student_id = ? AND month = ? AND year = ?',
+          [student.student_id, month, year]
         );
-        created++;
+        
+        if (existing.rows.length === 0) {
+          await query(
+            `INSERT INTO fees (student_id, amount, due_date, month, year)
+             VALUES (?, ?, ?, ?, ?)`,
+            [student.student_id, amount, due_date, month, year]
+          );
+          created++;
+        } else {
+          skipped++;
+        }
       } catch (err) {
+        console.error('Error creating fee for student:', student.student_id, err);
         skipped++;
       }
     }

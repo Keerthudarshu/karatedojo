@@ -28,8 +28,9 @@ app.get('/api/health', (req, res) => {
 const startServer = async () => {
   try {
     await initializeDatabase();
-    app.listen(PORT, 'localhost', () => {
-      console.log(`🚀 Academy API server running on http://localhost:${PORT}`);
+    app.listen(PORT, '0.0.0.0', () => {
+      console.log(`🚀 Academy API server running on http://0.0.0.0:${PORT}`);
+      console.log(`📱 For mobile access, use your computer's IP address`);
       console.log(`📚 API endpoints:`);
       console.log(`   - GET  /api/health`);
       console.log(`   - POST /api/students`);

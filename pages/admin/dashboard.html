@@ -39,11 +39,22 @@
                         <option value="Arts">Arts</option>
                     </select>
                 </div>
+                <div>
+                    <label class="block text-sm font-medium mb-1">Filter by Branch</label>
+                    <select id="branchFilter" onchange="filterDashboard()" class="border rounded px-3 py-2">
+                        <option value="">All Branches</option>
+                        <option value="rama_murthinagar">Rama Murthinagar</option>
+                        <option value="kasthurinagar">Kasthurinagar</option>
+                        <option value="banasvadi">Banasvadi</option>
+                    </select>
+                </div>
                 <div class="flex items-end">
                     <button onclick="resetFilters()" class="bg-gray-500 text-white px-4 py-2 rounded hover:bg-gray-600">
                         Reset Filters
                     </button>
                 </div>
+                <!-- Active Filters Display -->
+                <div id="activeFilters" class="w-full mt-2 text-sm text-gray-600"></div>
             </div>
 
             <div class="grid grid-cols-1 md:grid-cols-3 gap-6 mb-8">
@@ -111,32 +122,86 @@
         function filterDashboard() {
             const date = document.getElementById('dateFilter').value;
             const course = document.getElementById('courseFilter').value;
-            loadDashboard(date, course);
+            const branch = document.getElementById('branchFilter').value;
+            
+            // Update active filters display
+            updateActiveFiltersDisplay(date, course, branch);
+            
+            loadDashboard(date, course, branch);
         }
 
         function resetFilters() {
             document.getElementById('dateFilter').value = getTodayDate();
             document.getElementById('courseFilter').value = '';
+            document.getElementById('branchFilter').value = '';
+            updateActiveFiltersDisplay(getTodayDate(), '', '');
             loadDashboard();
         }
 
-        async function loadDashboard(date = null, course = null) {
+        function updateActiveFiltersDisplay(date, course, branch) {
+            const activeFilters = [];
+            
+            if (date && date !== getTodayDate()) {
+                activeFilters.push(`📅 Date: ${new Date(date).toLocaleDateString()}`);
+            }
+            
+            if (course) {
+                activeFilters.push(`📚 Course: ${course}`);
+            }
+            
+            if (branch) {
+                const branchNames = {
+                    'rama_murthinagar': 'Rama Murthinagar',
+                    'kasthurinagar': 'Kasthurinagar',
+                    'banasvadi': 'Banasvadi'
+                };
+                activeFilters.push(`🏢 Branch: ${branchNames[branch] || branch}`);
+            }
+            
+            const activeFiltersDiv = document.getElementById('activeFilters');
+            if (activeFilters.length > 0) {
+                activeFiltersDiv.innerHTML = `<strong>Active Filters:</strong> ${activeFilters.join(' | ')}`;
+                activeFiltersDiv.className = 'w-full mt-2 text-sm text-blue-600 bg-blue-50 p-2 rounded';
+            } else {
+                activeFiltersDiv.innerHTML = '';
+                activeFiltersDiv.className = 'w-full mt-2 text-sm text-gray-600';
+            }
+        }
+
+        async function loadDashboard(date = null, course = null, branch = null) {
             try {
                 const selectedDate = date || document.getElementById('dateFilter').value || getTodayDate();
+                const selectedCourse = course || document.getElementById('courseFilter').value;
+                const selectedBranch = branch || document.getElementById('branchFilter').value;
+                
+                // Debug logging
+                console.log('🔍 Dashboard filters:', { date: selectedDate, course: selectedCourse, branch: selectedBranch });
                 
                 let summaryUrl = `${API_BASE}/attendance/summary?date=${selectedDate}`;
                 let attendanceUrl = `${API_BASE}/attendance?date=${selectedDate}`;
+                let alertsUrl = `${API_BASE}/fees/alerts`;
                 
-                if (course) {
-                    summaryUrl += `&course=${course}`;
-                    attendanceUrl += `&course=${course}`;
+                if (selectedCourse) {
+                    summaryUrl += `&course=${selectedCourse}`;
+                    attendanceUrl += `&course=${selectedCourse}`;
+                    alertsUrl += `${alertsUrl.includes('?') ? '&' : '?'}course=${selectedCourse}`;
                 }
+                
+                if (selectedBranch) {
+                    summaryUrl += `&branch=${selectedBranch}`;
+                    attendanceUrl += `&branch=${selectedBranch}`;
+                    alertsUrl += `${alertsUrl.includes('?') ? '&' : '?'}branch=${selectedBranch}`;
+                }
+                
+                console.log('🔗 API URLs:', { summaryUrl, attendanceUrl, alertsUrl });
                 
                 const [summary, alerts, attendance] = await Promise.all([
                     fetch(summaryUrl).then(r => r.json()),
-                    fetch(`${API_BASE}/fees/alerts`).then(r => r.json()),
+                    fetch(alertsUrl).then(r => r.json()),
                     fetch(attendanceUrl).then(r => r.json())
                 ]);
+
+                console.log('📊 API Responses:', { summary, alerts, attendance });
 
                 if (summary.success) {
                     document.getElementById('totalStudents').textContent = summary.summary.total;

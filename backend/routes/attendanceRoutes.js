@@ -8,7 +8,7 @@ router.post('/', async (req, res) => {
     const attendanceDate = date || new Date().toISOString().split('T')[0];
     
     const existing = await query(
-      'SELECT * FROM attendance WHERE student_id = $1 AND date = $2',
+      'SELECT * FROM attendance WHERE student_id = ? AND date = ?',
       [student_id, attendanceDate]
     );
     
@@ -22,15 +22,14 @@ router.post('/', async (req, res) => {
     
     const result = await query(
       `INSERT INTO attendance (student_id, date, status)
-       VALUES ($1, $2, $3)
-       RETURNING *`,
+       VALUES (?, ?, ?)`,
       [student_id, attendanceDate, status || 'Present']
     );
     
     res.status(201).json({ 
       success: true, 
       message: 'Attendance marked successfully', 
-      attendance: result.rows[0] 
+      attendance: { id: result.insertId, student_id, date: attendanceDate, status: status || 'Present' }
     });
   } catch (error) {
     console.error('Error marking attendance:', error);
@@ -40,28 +39,33 @@ router.post('/', async (req, res) => {
 
 router.get('/', async (req, res) => {
   try {
-    const { date, student_id, course } = req.query;
+    const { date, student_id, course, branch } = req.query;
     const today = new Date().toISOString().split('T')[0];
     const targetDate = date || today;
     
     if (student_id) {
       const result = await query(
-        `SELECT a.*, s.name, s.course FROM attendance a
+        `SELECT a.*, s.name, s.course, s.branch FROM attendance a
          JOIN students s ON a.student_id = s.student_id
-         WHERE a.student_id = $1 ORDER BY a.date DESC`,
+         WHERE a.student_id = ? ORDER BY a.date DESC`,
         [student_id]
       );
       return res.json({ success: true, attendance: result.rows });
     }
     
-    let sql = `SELECT a.*, s.name, s.course FROM attendance a
+    let sql = `SELECT a.*, s.name, s.course, s.branch FROM attendance a
                JOIN students s ON a.student_id = s.student_id
-               WHERE a.date = $1`;
+               WHERE a.date = ?`;
     const params = [targetDate];
     
     if (course) {
-      sql += ' AND s.course = $2';
+      sql += ' AND s.course = ?';
       params.push(course);
+    }
+    
+    if (branch) {
+      sql += ' AND s.branch = ?';
+      params.push(branch);
     }
     
     sql += ' ORDER BY a.marked_at DESC';
@@ -77,31 +81,42 @@ router.get('/', async (req, res) => {
 
 router.get('/summary', async (req, res) => {
   try {
-    const { date, course } = req.query;
+    const { date, course, branch } = req.query;
     const today = new Date().toISOString().split('T')[0];
     const targetDate = date || today;
     
     let totalStudentsQuery = 'SELECT COUNT(*) as count FROM students';
     let presentQuery = `SELECT COUNT(*) as count FROM attendance a 
                         JOIN students s ON a.student_id = s.student_id 
-                        WHERE a.date = $1`;
+                        WHERE a.date = ?`;
     let absenteesQuery = `SELECT s.* FROM students s
                           WHERE s.student_id NOT IN (
-                            SELECT student_id FROM attendance WHERE date = $1
+                            SELECT student_id FROM attendance WHERE date = ?
                           )`;
     let params = [targetDate];
+    let countParams = [];
+    
+    const conditions = [];
     
     if (course) {
-      totalStudentsQuery += ' WHERE course = $1';
-      presentQuery += ' AND s.course = $2';
-      absenteesQuery += ' AND s.course = $2';
+      conditions.push('s.course = ?');
+      countParams.push(course);
       params.push(course);
     }
     
-    const totalStudents = await query(
-      totalStudentsQuery, 
-      course ? [course] : []
-    );
+    if (branch) {
+      conditions.push('s.branch = ?');
+      countParams.push(branch);
+      params.push(branch);
+    }
+    
+    if (conditions.length > 0) {
+      totalStudentsQuery += ' WHERE ' + conditions.join(' AND ');
+      presentQuery += ' AND ' + conditions.join(' AND ');
+      absenteesQuery += ' AND ' + conditions.join(' AND ');
+    }
+    
+    const totalStudents = await query(totalStudentsQuery, countParams);
     const presentStudents = await query(presentQuery, params);
     
     const total = parseInt(totalStudents.rows[0].count);
@@ -118,6 +133,7 @@ router.get('/summary', async (req, res) => {
         absent,
         date: targetDate,
         course: course || 'All',
+        branch: branch || 'All',
         absentees: absentees.rows
       }
     });

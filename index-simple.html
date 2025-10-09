@@ -1,0 +1,102 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Karate Dojo Pro - Building Warriors of Character</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            margin: 0;
+            padding: 20px;
+            background: linear-gradient(135deg, #dc2626, #b91c1c);
+            color: white;
+            min-height: 100vh;
+        }
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            text-align: center;
+        }
+        h1 {
+            font-size: 3rem;
+            margin-bottom: 1rem;
+        }
+        .nav {
+            background: rgba(255,255,255,0.1);
+            padding: 1rem;
+            border-radius: 10px;
+            margin: 2rem 0;
+        }
+        .nav a {
+            color: white;
+            text-decoration: none;
+            margin: 0 1rem;
+            padding: 0.5rem 1rem;
+            border-radius: 5px;
+            transition: background 0.3s;
+        }
+        .nav a:hover {
+            background: rgba(255,255,255,0.2);
+        }
+        .status {
+            background: rgba(0,0,0,0.3);
+            padding: 1rem;
+            border-radius: 10px;
+            margin: 1rem 0;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <h1>🥋 Karate Dojo Pro</h1>
+        <p>Building Warriors of Character</p>
+        
+        <div class="nav">
+            <a href="pages/admin/students.html">Student Management</a>
+            <a href="pages/admin/dashboard.html">Dashboard</a>
+            <a href="pages/admin/attendance-scan.html">Attendance</a>
+            <a href="pages/admin/fees.html">Fees</a>
+        </div>
+
+        <div class="status">
+            <h3>🚀 Deployment Status</h3>
+            <p>✅ Homepage is working!</p>
+            <p>Now testing API connectivity...</p>
+            <button onclick="testAPI()">Test API Health</button>
+            <div id="apiResult"></div>
+        </div>
+
+        <div class="status">
+            <h3>📱 Quick Links</h3>
+            <p><a href="test.html" style="color: #fbbf24;">Test Page</a></p>
+            <p><a href="api/health" style="color: #fbbf24;">API Health Check</a></p>
+        </div>
+    </div>
+
+    <script>
+        async function testAPI() {
+            const resultDiv = document.getElementById('apiResult');
+            resultDiv.innerHTML = '<p>🔄 Testing API...</p>';
+            
+            try {
+                const response = await fetch('/api/health');
+                const data = await response.json();
+                
+                if (data.status === 'ok') {
+                    resultDiv.innerHTML = '<p style="color: #10b981;">✅ API is working!</p>';
+                } else {
+                    resultDiv.innerHTML = '<p style="color: #f59e0b;">⚠️ API responded but with issues</p>';
+                }
+            } catch (error) {
+                resultDiv.innerHTML = '<p style="color: #ef4444;">❌ API is not responding: ' + error.message + '</p>';
+            }
+        }
+
+        // Auto-test API on page load
+        window.addEventListener('load', () => {
+            setTimeout(testAPI, 1000);
+        });
+    </script>
+</body>
+</html>

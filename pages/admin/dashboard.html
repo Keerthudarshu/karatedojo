@@ -249,15 +249,22 @@
                 console.log('📊 API Responses:', { summary, alerts, attendance });
 
                 if (summary.success) {
-                    document.getElementById('totalStudents').textContent = summary.summary.total;
-                    document.getElementById('presentToday').textContent = summary.summary.present;
-                    document.getElementById('absentToday').textContent = summary.summary.absent;
+                    // Handle both old and new API response formats
+                    const summaryData = summary.summary;
+                    const totalStudents = summaryData.total || 0;
+                    const presentCount = summaryData.present || summaryData.total_present || 0;
+                    const absentCount = summaryData.absent || Math.max(0, totalStudents - presentCount);
+                    const absentees = summaryData.absentees || [];
+                    
+                    document.getElementById('totalStudents').textContent = totalStudents;
+                    document.getElementById('presentToday').textContent = presentCount;
+                    document.getElementById('absentToday').textContent = absentCount;
 
                     const absenteesList = document.getElementById('absenteesList');
-                    if (summary.summary.absentees.length === 0) {
+                    if (absentees.length === 0) {
                         absenteesList.innerHTML = '<p class="text-green-600">All students present! 🎉</p>';
                     } else {
-                        absenteesList.innerHTML = summary.summary.absentees.map(student => `
+                        absenteesList.innerHTML = absentees.map(student => `
                             <div class="flex justify-between items-center p-3 bg-orange-50 rounded">
                                 <span class="font-medium">${student.name}</span>
                                 <span class="text-sm text-gray-600">${student.course}</span>
@@ -268,13 +275,27 @@
 
                 if (alerts.success) {
                     const alertsDiv = document.getElementById('feeAlerts');
-                    if (alerts.count === 0) {
+                    const alertsData = alerts.alerts;
+                    
+                    // Handle different response formats
+                    let alertsCount = 0;
+                    let alertsList = [];
+                    
+                    if (Array.isArray(alertsData)) {
+                        alertsList = alertsData;
+                        alertsCount = alertsList.length;
+                    } else if (alertsData && typeof alertsData === 'object') {
+                        alertsCount = alertsData.overdue_fees || alerts.count || 0;
+                        alertsList = alertsData.list || [];
+                    }
+                    
+                    if (alertsCount === 0) {
                         alertsDiv.innerHTML = '<p class="text-green-600">No pending fee alerts! ✅</p>';
                     } else {
-                        alertsDiv.innerHTML = alerts.alerts.map(alert => `
+                        alertsDiv.innerHTML = alertsList.map(alert => `
                             <div class="flex justify-between items-center p-3 bg-red-50 rounded border-l-4 border-red-500">
                                 <div>
-                                    <p class="font-medium">${alert.name}</p>
+                                    <p class="font-medium">${alert.name || alert.student_name}</p>
                                     <p class="text-sm text-gray-600">${alert.course} - Due: ${new Date(alert.due_date).toLocaleDateString()}</p>
                                 </div>
                                 <span class="font-bold text-red-600">₹${alert.amount}</span>

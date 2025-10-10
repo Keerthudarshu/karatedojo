@@ -28,6 +28,20 @@ function copyFile(src, dest) {
 
 console.log('🔄 Building static files for Vercel...');
 
+// Preserve existing public files before rebuilding
+let existingPublicFiles = {};
+if (fs.existsSync('public')) {
+  console.log('💾 Backing up existing public files...');
+  const publicFiles = fs.readdirSync('public');
+  for (const file of publicFiles) {
+    const filePath = path.join('public', file);
+    if (fs.statSync(filePath).isFile()) {
+      existingPublicFiles[file] = fs.readFileSync(filePath);
+      console.log(`   - Backed up: ${file}`);
+    }
+  }
+}
+
 // Create public directory
 if (fs.existsSync('public')) {
   fs.rmSync('public', { recursive: true, force: true });
@@ -48,10 +62,14 @@ try {
   console.log('📁 Copying pages...');
   copyDir('pages', 'public/pages');
   
-  // Copy existing public directory content if it exists
-  if (fs.existsSync('public') && fs.existsSync('public/dhws-data-injector.js')) {
-    console.log('📄 Preserving existing public files...');
-    // Public files are already in place
+  // Restore backed up public files
+  if (Object.keys(existingPublicFiles).length > 0) {
+    console.log('📄 Restoring backed up public files...');
+    for (const [filename, content] of Object.entries(existingPublicFiles)) {
+      const filePath = path.join('public', filename);
+      fs.writeFileSync(filePath, content);
+      console.log(`   - Restored: ${filename}`);
+    }
   }
   
   console.log('✅ Build completed! Files copied to public directory.');

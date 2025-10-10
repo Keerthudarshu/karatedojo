@@ -113,6 +113,32 @@ app.get('/api/students', async (req, res) => {
   }
 });
 
+// Get single student by ID
+app.get('/api/students/:id', async (req, res) => {
+  try {
+    const { id } = req.params;
+    const result = await pool.query('SELECT * FROM students WHERE student_id = $1', [id]);
+    
+    if (result.rows.length === 0) {
+      return res.status(404).json({
+        success: false,
+        error: 'Student not found'
+      });
+    }
+    
+    res.json({
+      success: true,
+      student: result.rows[0]
+    });
+  } catch (error) {
+    console.error('Student by ID API error:', error);
+    res.status(500).json({
+      success: false,
+      error: error.message
+    });
+  }
+});
+
 app.post('/api/students', async (req, res) => {
   try {
     const { name, branch, course, age, belt_level, phone, email } = req.body;

@@ -76,17 +76,27 @@
 
         async function markAttendance(studentId) {
             try {
+                const today = new Date().toISOString().split('T')[0]; // Get today's date in YYYY-MM-DD format
+                
+                console.log('📝 Marking attendance for student:', studentId, 'on date:', today);
+                
                 const response = await fetch(`${API_BASE}/attendance`, {
                     method: 'POST',
                     headers: { 'Content-Type': 'application/json' },
-                    body: JSON.stringify({ student_id: studentId })
+                    body: JSON.stringify({ 
+                        student_id: studentId, 
+                        date: today,
+                        status: 'Present'
+                    })
                 });
                 
                 const data = await response.json();
+                console.log('📝 Attendance response:', data);
                 
                 if (data.success) {
                     const studentResponse = await fetch(`${API_BASE}/students/${studentId}`);
                     const studentData = await studentResponse.json();
+                    console.log('👤 Student data:', studentData);
                     
                     if (studentData.success) {
                         const student = studentData.student;
@@ -98,7 +108,11 @@
                         });
                         updateRecentScans();
                         updateSummary();
+                    } else {
+                        showError('Student details not found');
                     }
+                } else {
+                    showError(`Failed to mark attendance: ${data.error}`);
                 }
             } catch (error) {
                 console.error('Error marking attendance:', error);
@@ -135,14 +149,23 @@
         }
 
         function onScanSuccess(decodedText, decodedResult) {
+            console.log('📱 QR Code scanned:', decodedText);
+            
             try {
                 const qrData = JSON.parse(decodedText);
+                console.log('📱 Parsed QR data:', qrData);
+                
                 if (qrData.student_id) {
+                    console.log('✅ Valid student ID found:', qrData.student_id);
                     markAttendance(qrData.student_id);
+                } else {
+                    console.error('❌ No student_id in QR data');
+                    showError('Invalid QR code: No student ID found');
                 }
             } catch (error) {
-                console.error('Invalid QR code format:', error);
-                showError('Invalid QR code format');
+                console.error('❌ Invalid QR code format:', error);
+                console.error('Raw QR data:', decodedText);
+                showError('Invalid QR code format. Please use a valid student QR code.');
             }
         }
 
@@ -189,11 +212,15 @@
 
         async function updateSummary() {
             try {
-                const response = await fetch(`${API_BASE}/attendance/summary`);
+                const today = new Date().toISOString().split('T')[0];
+                const response = await fetch(`${API_BASE}/attendance/summary?date=${today}`);
                 const data = await response.json();
+                console.log('📊 Summary data:', data);
+                
                 if (data.success) {
-                    document.getElementById('presentCount').textContent = data.summary.present;
-                    document.getElementById('absentCount').textContent = data.summary.absent;
+                    const summary = data.summary;
+                    document.getElementById('presentCount').textContent = summary.present || 0;
+                    document.getElementById('absentCount').textContent = summary.absent || 0;
                 }
             } catch (error) {
                 console.error('Error updating summary:', error);

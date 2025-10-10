@@ -155,11 +155,14 @@
                 const qrData = JSON.parse(decodedText);
                 console.log('📱 Parsed QR data:', qrData);
                 
-                if (qrData.student_id) {
-                    console.log('✅ Valid student ID found:', qrData.student_id);
-                    markAttendance(qrData.student_id);
+                // Handle both old format (id) and new format (student_id)
+                const studentId = qrData.student_id || qrData.id;
+                
+                if (studentId) {
+                    console.log('✅ Valid student ID found:', studentId);
+                    markAttendance(studentId);
                 } else {
-                    console.error('❌ No student_id in QR data');
+                    console.error('❌ No student_id or id in QR data');
                     showError('Invalid QR code: No student ID found');
                 }
             } catch (error) {

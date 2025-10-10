@@ -139,6 +139,43 @@ app.get('/api/students/:id', async (req, res) => {
   }
 });
 
+// Regenerate QR codes for existing students
+app.post('/api/students/regenerate-qr', async (req, res) => {
+  try {
+    const studentsResult = await pool.query('SELECT * FROM students');
+    const students = studentsResult.rows;
+    let updated = 0;
+    
+    for (const student of students) {
+      const qrData = JSON.stringify({
+        student_id: student.student_id,
+        name: student.name,
+        branch: student.branch,
+        course: student.course,
+        belt: student.belt_level || 'White'
+      });
+      const qrCodeDataUrl = await QRCode.toDataURL(qrData);
+      
+      await pool.query(
+        'UPDATE students SET qr_code = $1 WHERE student_id = $2',
+        [qrCodeDataUrl, student.student_id]
+      );
+      updated++;
+    }
+    
+    res.json({
+      success: true,
+      message: `Successfully regenerated QR codes for ${updated} students`
+    });
+  } catch (error) {
+    console.error('QR regeneration error:', error);
+    res.status(500).json({
+      success: false,
+      error: error.message
+    });
+  }
+});
+
 app.post('/api/students', async (req, res) => {
   try {
     const { name, branch, course, age, belt_level, phone, email } = req.body;
@@ -157,7 +194,7 @@ app.post('/api/students', async (req, res) => {
 
     // Generate QR code
     const qrData = JSON.stringify({
-      id: studentId,
+      student_id: studentId,
       name,
       branch,
       course,

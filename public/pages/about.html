@@ -1,0 +1,809 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>About Us - Karate Dojo Pro | Building Warriors of Character</title>
+    <meta name="description" content="Discover our dojo's philosophy, meet our certified instructors, and explore our state-of-the-art facility. Where traditional martial arts meets modern training methods." />
+    <link rel="stylesheet" href="../css/main.css" />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+<script type="module" src="https://static.rocket.new/rocket-web.js?_cfg=https%3A%2F%2Fkaratedoj4528back.builtwithrocket.new&_be=https%3A%2F%2Fapplication.rocket.new&_v=0.1.8"></script>
+</head>
+<body class="bg-background text-text-primary">
+    <!-- Navigation Header -->
+    <nav class="fixed top-0 left-0 right-0 z-50 bg-white/95 backdrop-blur-sm border-b border-gray-200 transition-all duration-300">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex justify-between items-center h-16">
+                <!-- Logo -->
+                <div class="flex items-center">
+                    <div class="flex-shrink-0">
+                        <svg class="h-10 w-10 text-accent" viewBox="0 0 40 40" fill="currentColor">
+                            <path d="M20 2L35 10v20L20 38L5 30V10L20 2z"/>
+                            <path d="M20 8L28 12v16L20 32L12 28V12L20 8z" fill="white"/>
+                            <circle cx="20" cy="20" r="4" fill="currentColor"/>
+                        </svg>
+                    </div>
+                    <div class="ml-3">
+                        <h1 class="text-xl font-montserrat font-bold text-primary">Karate Dojo Pro</h1>
+                        <p class="text-xs text-text-secondary">Building Warriors of Character</p>
+                    </div>
+                </div>
+
+                <!-- Desktop Navigation -->
+                <div class="hidden md:block">
+                    <div class="ml-10 flex items-baseline space-x-8">
+                        <a href="homepage.html" class="text-text-primary hover:text-accent transition-discipline">Home</a>
+                        <a href="programs.html" class="text-text-primary hover:text-accent transition-discipline">Programs</a>
+                        <a href="about.html" class="text-accent font-medium border-b-2 border-accent pb-1">About</a>
+                        <a href="gallery.html" class="text-text-primary hover:text-accent transition-discipline">Gallery</a>
+                        <a href="membership.html" class="text-text-primary hover:text-accent transition-discipline">Membership</a>
+                        <a href="contact.html" class="text-text-primary hover:text-accent transition-discipline">Contact</a>
+                    </div>
+                </div>
+
+                <!-- CTA Button -->
+                <div class="hidden md:block">
+                    <button class="btn-primary">Book Free Trial</button>
+                </div>
+
+                <!-- Mobile menu button -->
+                <div class="md:hidden">
+                    <button id="mobile-menu-button" class="text-text-primary hover:text-accent p-2">
+                        <svg class="h-6 w-6" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 6h16M4 12h16M4 18h16"/>
+                        </svg>
+                    </button>
+                </div>
+            </div>
+        </div>
+
+        <!-- Mobile Navigation Menu -->
+        <div id="mobile-menu" class="md:hidden hidden bg-white border-t border-gray-200">
+            <div class="px-2 pt-2 pb-3 space-y-1">
+                <a href="homepage.html" class="block px-3 py-2 text-text-primary hover:text-accent transition-discipline">Home</a>
+                <a href="programs.html" class="block px-3 py-2 text-text-primary hover:text-accent transition-discipline">Programs</a>
+                <a href="about.html" class="block px-3 py-2 text-accent font-medium">About</a>
+                <a href="gallery.html" class="block px-3 py-2 text-text-primary hover:text-accent transition-discipline">Gallery</a>
+                <a href="membership.html" class="block px-3 py-2 text-text-primary hover:text-accent transition-discipline">Membership</a>
+                <a href="contact.html" class="block px-3 py-2 text-text-primary hover:text-accent transition-discipline">Contact</a>
+                <div class="px-3 py-2">
+                    <button class="btn-primary w-full">Book Free Trial</button>
+                </div>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Hero Section -->
+    <section class="relative h-96 flex items-center justify-center overflow-hidden mt-16">
+        <!-- Background Image -->
+        <div class="absolute inset-0 z-0">
+            <img src="https://images.unsplash.com/photo-1555597673-b21d5c935865?q=80&w=2940&auto=format&fit=crop&ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D" alt="Traditional dojo interior" class="w-full h-full object-cover" loading="lazy" onerror="this.src='https://images.pexels.com/photos/7045715/pexels-photo-7045715.jpeg?auto=compress&cs=tinysrgb&w=2940&h=1960&dpr=1'; this.onerror=null;" />
+            <div class="absolute inset-0 bg-black/50"></div>
+        </div>
+
+        <!-- Hero Content -->
+        <div class="relative z-10 text-center text-white max-w-4xl mx-auto px-4">
+            <div class="section-reveal">
+                <h1 class="text-4xl md:text-5xl font-montserrat font-bold mb-4 leading-tight">
+                    Our <span class="text-accent">Dojo Story</span>
+                </h1>
+                <p class="text-xl md:text-2xl text-gray-200 max-w-2xl mx-auto">
+                    Where ancient wisdom meets modern excellence in the heart of our community
+                </p>
+            </div>
+        </div>
+    </section>
+
+    <!-- Dojo Philosophy Section -->
+    <section class="py-16 bg-white">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="grid grid-cols-1 lg:grid-cols-2 gap-12 items-center">
+                <div class="section-reveal">
+                    <h2 class="text-3xl md:text-4xl font-montserrat font-bold text-primary mb-6">Our Philosophy</h2>
+                    <div class="space-y-6">
+                        <div class="flex items-start">
+                            <div class="flex-shrink-0 w-12 h-12 bg-accent rounded-full flex items-center justify-center mr-4">
+                                <svg class="w-6 h-6 text-white" fill="currentColor" viewBox="0 0 20 20">
+                                    <path d="M9 12l2 2 4-4m6 2a9 9 0 11-18 0 9 9 0 0118 0z"/>
+                                </svg>
+                            </div>
+                            <div>
+                                <h3 class="text-xl font-montserrat font-semibold mb-2">Discipline Through Practice</h3>
+                                <p class="text-text-secondary">True strength comes from consistent practice and unwavering commitment to excellence in every technique and every moment.</p>
+                            </div>
+                        </div>
+                        
+                        <div class="flex items-start">
+                            <div class="flex-shrink-0 w-12 h-12 bg-success rounded-full flex items-center justify-center mr-4">
+                                <svg class="w-6 h-6 text-white" fill="currentColor" viewBox="0 0 20 20">
+                                    <path d="M13 6a3 3 0 11-6 0 3 3 0 016 0zM18 8a2 2 0 11-4 0 2 2 0 014 0zM14 15a4 4 0 00-8 0v3h8v-3z"/>
+                                </svg>
+                            </div>
+                            <div>
+                                <h3 class="text-xl font-montserrat font-semibold mb-2">Community Through Respect</h3>
+                                <p class="text-text-secondary">We build lasting bonds through mutual respect, supporting each other's growth while honoring the traditions that guide us.</p>
+                            </div>
+                        </div>
+                        
+                        <div class="flex items-start">
+                            <div class="flex-shrink-0 w-12 h-12 bg-amber-600 rounded-full flex items-center justify-center mr-4">
+                                <svg class="w-6 h-6 text-white" fill="currentColor" viewBox="0 0 20 20">
+                                    <path d="M3.172 5.172a4 4 0 015.656 0L10 6.343l1.172-1.171a4 4 0 115.656 5.656L10 17.657l-6.828-6.829a4 4 0 010-5.656z"/>
+                                </svg>
+                            </div>
+                            <div>
+                                <h3 class="text-xl font-montserrat font-semibold mb-2">Character Through Challenge</h3>
+                                <p class="text-text-secondary">Every challenge is an opportunity to grow stronger, not just physically, but in mind, spirit, and character.</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="section-reveal">
+                    <div class="relative">
+                        <img src="/image/Dojo_de_karate.png" alt="Karate philosophy in practice" class="w-full h-96 object-cover rounded-lg shadow-authority" loading="lazy" onerror="this.src='https://images.pixabay.com/photo/2017/08/06/12/52/people-2592247_960_720.jpg'; this.onerror=null;" />
+                        <div class="absolute inset-0 bg-gradient-to-t from-black/20 to-transparent rounded-lg"></div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Lineage & Heritage Section -->
+    <section class="py-16 bg-surface">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="text-center mb-12">
+                <h2 class="text-3xl md:text-4xl font-montserrat font-bold text-primary mb-4">Our Martial Arts Lineage</h2>
+                <p class="text-text-secondary text-lg max-w-2xl mx-auto">Tracing our roots through generations of masters who shaped the art we practice today</p>
+            </div>
+
+            <!-- Lineage Tree -->
+            <div class="max-w-4xl mx-auto">
+                <div class="relative">
+                    <!-- Connecting Lines -->
+                    <div class="absolute inset-0 flex items-center justify-center">
+                        <svg class="w-full h-full" viewBox="0 0 800 400">
+                            <path d="M400 50 L400 150 M300 150 L500 150 M300 150 L300 250 M500 150 L500 250 M200 250 L400 250 M600 250 L400 250 M200 250 L200 350 M300 250 L300 350 M500 250 L500 350 M600 250 L600 350" stroke="#DC2626" stroke-width="2" fill="none" opacity="0.3"/>
+                        </svg>
+                    </div>
+
+                    <!-- Lineage Levels -->
+                    <div class="relative z-10 space-y-16">
+                        <!-- Grandmaster Level -->
+                        <div class="flex justify-center">
+                            <div class="bg-white rounded-lg p-6 shadow-authority text-center max-w-xs">
+                                <div class="w-16 h-16 bg-accent rounded-full mx-auto mb-4 flex items-center justify-center">
+                                    <svg class="w-8 h-8 text-white" fill="currentColor" viewBox="0 0 20 20">
+                                        <path d="M9.049 2.927c.3-.921 1.603-.921 1.902 0l1.07 3.292a1 1 0 00.95.69h3.462c.969 0 1.371 1.24.588 1.81l-2.8 2.034a1 1 0 00-.364 1.118l1.07 3.292c.3.921-.755 1.688-1.54 1.118l-2.8-2.034a1 1 0 00-1.175 0l-2.8 2.034c-.784.57-1.838-.197-1.539-1.118l1.07-3.292a1 1 0 00-.364-1.118L2.98 8.72c-.783-.57-.38-1.81.588-1.81h3.461a1 1 0 00.951-.69l1.07-3.292z"/>
+                                    </svg>
+                                </div>
+                                <h3 class="font-montserrat font-bold text-lg mb-2">Grandmaster Takeshi</h3>
+                                <p class="text-sm text-text-secondary">Founder of our style</p>
+                                <p class="text-xs text-accent mt-1">10th Dan</p>
+                            </div>
+                        </div>
+
+                        <!-- Master Level -->
+                        <div class="flex justify-center space-x-16">
+                            <div class="bg-white rounded-lg p-6 shadow-authority text-center max-w-xs">
+                                <div class="w-16 h-16 bg-success rounded-full mx-auto mb-4 flex items-center justify-center">
+                                    <svg class="w-8 h-8 text-white" fill="currentColor" viewBox="0 0 20 20">
+                                        <path d="M9.049 2.927c.3-.921 1.603-.921 1.902 0l1.07 3.292a1 1 0 00.95.69h3.462c.969 0 1.371 1.24.588 1.81l-2.8 2.034a1 1 0 00-.364 1.118l1.07 3.292c.3.921-.755 1.688-1.54 1.118l-2.8-2.034a1 1 0 00-1.175 0l-2.8 2.034c-.784.57-1.838-.197-1.539-1.118l1.07-3.292a1 1 0 00-.364-1.118L2.98 8.72c-.783-.57-.38-1.81.588-1.81h3.461a1 1 0 00.951-.69l1.07-3.292z"/>
+                                    </svg>
+                                </div>
+                                <h3 class="font-montserrat font-bold text-lg mb-2">Master Hiroshi</h3>
+                                <p class="text-sm text-text-secondary">Traditional Forms Master</p>
+                                <p class="text-xs text-success mt-1">8th Dan</p>
+                            </div>
+                            
+                            <div class="bg-white rounded-lg p-6 shadow-authority text-center max-w-xs">
+                                <div class="w-16 h-16 bg-success rounded-full mx-auto mb-4 flex items-center justify-center">
+                                    <svg class="w-8 h-8 text-white" fill="currentColor" viewBox="0 0 20 20">
+                                        <path d="M9.049 2.927c.3-.921 1.603-.921 1.902 0l1.07 3.292a1 1 0 00.95.69h3.462c.969 0 1.371 1.24.588 1.81l-2.8 2.034a1 1 0 00-.364 1.118l1.07 3.292c.3.921-.755 1.688-1.54 1.118l-2.8-2.034a1 1 0 00-1.175 0l-2.8 2.034c-.784.57-1.838-.197-1.539-1.118l1.07-3.292a1 1 0 00-.364-1.118L2.98 8.72c-.783-.57-.38-1.81.588-1.81h3.461a1 1 0 00.951-.69l1.07-3.292z"/>
+                                    </svg>
+                                </div>
+                                <h3 class="font-montserrat font-bold text-lg mb-2">Master Kenji</h3>
+                                <p class="text-sm text-text-secondary">Combat Applications</p>
+                                <p class="text-xs text-success mt-1">7th Dan</p>
+                            </div>
+                        </div>
+
+                        <!-- Current Instructors -->
+                        <div class="flex justify-center space-x-8">
+                            <div class="bg-white rounded-lg p-4 shadow-authority text-center max-w-xs">
+                                <div class="w-12 h-12 bg-amber-600 rounded-full mx-auto mb-3 flex items-center justify-center">
+                                    <svg class="w-6 h-6 text-white" fill="currentColor" viewBox="0 0 20 20">
+                                        <path d="M13 6a3 3 0 11-6 0 3 3 0 016 0zM18 8a2 2 0 11-4 0 2 2 0 014 0zM14 15a4 4 0 00-8 0v3h8v-3z"/>
+                                    </svg>
+                                </div>
+                                <h4 class="font-montserrat font-semibold mb-1">Sensei David</h4>
+                                <p class="text-xs text-text-secondary">Head Instructor</p>
+                                <p class="text-xs text-amber-600">5th Dan</p>
+                            </div>
+                            
+                            <div class="bg-white rounded-lg p-4 shadow-authority text-center max-w-xs">
+                                <div class="w-12 h-12 bg-amber-600 rounded-full mx-auto mb-3 flex items-center justify-center">
+                                    <svg class="w-6 h-6 text-white" fill="currentColor" viewBox="0 0 20 20">
+                                        <path d="M13 6a3 3 0 11-6 0 3 3 0 016 0zM18 8a2 2 0 11-4 0 2 2 0 014 0zM14 15a4 4 0 00-8 0v3h8v-3z"/>
+                                    </svg>
+                                </div>
+                                <h4 class="font-montserrat font-semibold mb-1">Sensei Maria</h4>
+                                <p class="text-xs text-text-secondary">Kids Program</p>
+                                <p class="text-xs text-amber-600">4th Dan</p>
+                            </div>
+                            
+                            <div class="bg-white rounded-lg p-4 shadow-authority text-center max-w-xs">
+                                <div class="w-12 h-12 bg-amber-600 rounded-full mx-auto mb-3 flex items-center justify-center">
+                                    <svg class="w-6 h-6 text-white" fill="currentColor" viewBox="0 0 20 20">
+                                        <path d="M13 6a3 3 0 11-6 0 3 3 0 016 0zM18 8a2 2 0 11-4 0 2 2 0 014 0zM14 15a4 4 0 00-8 0v3h8v-3z"/>
+                                    </svg>
+                                </div>
+                                <h4 class="font-montserrat font-semibold mb-1">Sensei Michael</h4>
+                                <p class="text-xs text-text-secondary">Competition Team</p>
+                                <p class="text-xs text-amber-600">3rd Dan</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Instructor Profiles Section -->
+    <section class="py-16 bg-white">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="text-center mb-12">
+                <h2 class="text-3xl md:text-4xl font-montserrat font-bold text-primary mb-4">Meet Our Senseis</h2>
+                <p class="text-text-secondary text-lg max-w-2xl mx-auto">Certified masters dedicated to your martial arts journey and character development</p>
+            </div>
+
+            <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
+                <!-- Sensei David -->
+                <div class="card group hover:shadow-authority transition-all duration-300 cursor-pointer" onclick="openInstructorModal('david')">
+                    <div class="relative overflow-hidden rounded-lg mb-6">
+                        <img src="https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?q=80&w=800&h=600&auto=format&fit=crop&ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D" alt="Sensei David Martinez" class="w-full h-64 object-cover group-hover:scale-105 transition-transform duration-300" loading="lazy" onerror="this.src='https://images.pexels.com/photos/220453/pexels-photo-220453.jpeg?auto=compress&cs=tinysrgb&w=800&h=600&dpr=1'; this.onerror=null;" />
+                        <div class="absolute inset-0 bg-gradient-to-t from-black/50 to-transparent opacity-0 group-hover:opacity-100 transition-opacity duration-300"></div>
+                        <div class="absolute bottom-4 left-4 text-white opacity-0 group-hover:opacity-100 transition-opacity duration-300">
+                            <p class="text-sm font-medium">Click to learn more</p>
+                        </div>
+                    </div>
+                    <div class="text-center">
+                        <h3 class="text-xl font-montserrat font-bold mb-2">Sensei David Martinez</h3>
+                        <p class="text-accent font-medium mb-2">Head Instructor • 5th Dan Black Belt</p>
+                        <p class="text-text-secondary text-sm mb-4">15+ years experience • Certified Youth Instructor</p>
+                        <div class="flex justify-center space-x-2 mb-4">
+                            <span class="bg-success text-white text-xs px-2 py-1 rounded-full">Traditional Forms</span>
+                            <span class="bg-accent text-white text-xs px-2 py-1 rounded-full">Self Defense</span>
+                        </div>
+                        <p class="text-text-secondary text-sm italic">"Every student has the potential to become a warrior of character."</p>
+                    </div>
+                </div>
+
+                <!-- Sensei Maria -->
+                <div class="card group hover:shadow-authority transition-all duration-300 cursor-pointer" onclick="openInstructorModal('maria')">
+                    <div class="relative overflow-hidden rounded-lg mb-6">
+                        <img src="https://images.unsplash.com/photo-1494790108755-2616b612b786?q=80&w=800&h=600&auto=format&fit=crop&ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D" alt="Sensei Maria Rodriguez" class="w-full h-64 object-cover group-hover:scale-105 transition-transform duration-300" loading="lazy" onerror="this.src='https://images.pexels.com/photos/415829/pexels-photo-415829.jpeg?auto=compress&cs=tinysrgb&w=800&h=600&dpr=1'; this.onerror=null;" />
+                        <div class="absolute inset-0 bg-gradient-to-t from-black/50 to-transparent opacity-0 group-hover:opacity-100 transition-opacity duration-300"></div>
+                        <div class="absolute bottom-4 left-4 text-white opacity-0 group-hover:opacity-100 transition-opacity duration-300">
+                            <p class="text-sm font-medium">Click to learn more</p>
+                        </div>
+                    </div>
+                    <div class="text-center">
+                        <h3 class="text-xl font-montserrat font-bold mb-2">Sensei Maria Rodriguez</h3>
+                        <p class="text-accent font-medium mb-2">Kids Program Director • 4th Dan Black Belt</p>
+                        <p class="text-text-secondary text-sm mb-4">12+ years experience • Child Psychology Certified</p>
+                        <div class="flex justify-center space-x-2 mb-4">
+                            <span class="bg-success text-white text-xs px-2 py-1 rounded-full">Kids Training</span>
+                            <span class="bg-amber-600 text-white text-xs px-2 py-1 rounded-full">Character Dev</span>
+                        </div>
+                        <p class="text-text-secondary text-sm italic">"Building confidence one technique at a time."</p>
+                    </div>
+                </div>
+
+                <!-- Sensei Michael -->
+                <div class="card group hover:shadow-authority transition-all duration-300 cursor-pointer" onclick="openInstructorModal('michael')">
+                    <div class="relative overflow-hidden rounded-lg mb-6">
+                        <img src="https://images.pexels.com/photos/2379004/pexels-photo-2379004.jpeg?auto=compress&cs=tinysrgb&w=800&h=600&dpr=1" alt="Sensei Michael Chen" class="w-full h-64 object-cover group-hover:scale-105 transition-transform duration-300" loading="lazy" onerror="this.src='https://images.pixabay.com/photo/2016/11/29/09/38/adult-1868750_960_720.jpg'; this.onerror=null;" />
+                        <div class="absolute inset-0 bg-gradient-to-t from-black/50 to-transparent opacity-0 group-hover:opacity-100 transition-opacity duration-300"></div>
+                        <div class="absolute bottom-4 left-4 text-white opacity-0 group-hover:opacity-100 transition-opacity duration-300">
+                            <p class="text-sm font-medium">Click to learn more</p>
+                        </div>
+                    </div>
+                    <div class="text-center">
+                        <h3 class="text-xl font-montserrat font-bold mb-2">Sensei Michael Chen</h3>
+                        <p class="text-accent font-medium mb-2">Competition Coach • 3rd Dan Black Belt</p>
+                        <p class="text-text-secondary text-sm mb-4">8+ years experience • Tournament Champion</p>
+                        <div class="flex justify-center space-x-2 mb-4">
+                            <span class="bg-success text-white text-xs px-2 py-1 rounded-full">Competition</span>
+                            <span class="bg-accent text-white text-xs px-2 py-1 rounded-full">Sparring</span>
+                        </div>
+                        <p class="text-text-secondary text-sm italic">"Excellence is not a skill, it's an attitude."</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Virtual Facility Tour Section -->
+    <section class="py-16 bg-surface">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="text-center mb-12">
+                <h2 class="text-3xl md:text-4xl font-montserrat font-bold text-primary mb-4">Virtual Dojo Tour</h2>
+                <p class="text-text-secondary text-lg max-w-2xl mx-auto">Explore our state-of-the-art facility designed for optimal training and character development</p>
+            </div>
+
+            <div class="grid grid-cols-1 lg:grid-cols-2 gap-8">
+                <!-- Main Training Area -->
+                <div class="card group hover:shadow-authority transition-all duration-300">
+                    <div class="relative overflow-hidden rounded-lg mb-4">
+                        <img src="https://images.pixabay.com/photo/2017/08/06/12/52/people-2592247_960_720.jpg" alt="Main training dojo floor" class="w-full h-64 object-cover group-hover:scale-105 transition-transform duration-300" loading="lazy" onerror="this.src='https://images.unsplash.com/photo-1555597673-b21d5c935865?q=80&w=800&h=600&auto=format&fit=crop&ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D'; this.onerror=null;" />
+                        <div class="absolute top-4 right-4 bg-accent text-white px-3 py-1 rounded-full text-sm font-medium">
+                            360° View
+                        </div>
+                    </div>
+                    <h3 class="text-xl font-montserrat font-semibold mb-2">Main Training Floor</h3>
+                    <p class="text-text-secondary mb-4">2,000 sq ft of premium tatami mats providing optimal safety and performance for all training activities.</p>
+                    <ul class="text-sm text-text-secondary space-y-1">
+                        <li>• Professional-grade tatami flooring</li>
+                        <li>• Climate-controlled environment</li>
+                        <li>• Mirrored walls for form practice</li>
+                        <li>• Sound system for instruction</li>
+                    </ul>
+                </div>
+
+                <!-- Kids Training Area -->
+                <div class="card group hover:shadow-authority transition-all duration-300">
+                    <div class="relative overflow-hidden rounded-lg mb-4">
+                        <img src="/image/bow.jpg" alt="Kids dedicated training space" class="w-full h-64 object-cover group-hover:scale-105 transition-transform duration-300" loading="lazy" onerror="this.src='https://images.pixabay.com/photo/2017/08/06/12/52/people-2592247_960_720.jpg'; this.onerror=null;" />
+                        <div class="absolute top-4 right-4 bg-success text-white px-3 py-1 rounded-full text-sm font-medium">
+                            Kid-Safe
+                        </div>
+                    </div>
+                    <h3 class="text-xl font-montserrat font-semibold mb-2">Kids Training Zone</h3>
+                    <p class="text-text-secondary mb-4">Specially designed space for our youngest warriors with age-appropriate equipment and safety features.</p>
+                    <ul class="text-sm text-text-secondary space-y-1">
+                        <li>• Extra-thick safety mats</li>
+                        <li>• Child-sized training equipment</li>
+                        <li>• Colorful belt display system</li>
+                        <li>• Parent viewing area</li>
+                    </ul>
+                </div>
+
+                <!-- Equipment Area -->
+                <div class="card group hover:shadow-authority transition-all duration-300">
+                    <div class="relative overflow-hidden rounded-lg mb-4">
+                        <img src="/image/fighting.avif" alt="Training equipment and weapons rack" class="w-full h-64 object-cover group-hover:scale-105 transition-transform duration-300" loading="lazy" onerror="this.src='https://images.pexels.com/photos/7045715/pexels-photo-7045715.jpeg?auto=compress&cs=tinysrgb&w=800&h=600&dpr=1'; this.onerror=null;" />
+                        <div class="absolute top-4 right-4 bg-amber-600 text-white px-3 py-1 rounded-full text-sm font-medium">
+                            Equipment
+                        </div>
+                    </div>
+                    <h3 class="text-xl font-montserrat font-semibold mb-2">Training Equipment</h3>
+                    <p class="text-text-secondary mb-4">Professional-grade equipment for all levels of training, from basic forms to advanced sparring.</p>
+                    <ul class="text-sm text-text-secondary space-y-1">
+                        <li>• Heavy bags and makiwara boards</li>
+                        <li>• Traditional weapons collection</li>
+                        <li>• Protective sparring gear</li>
+                        <li>• Focus mitts and pads</li>
+                    </ul>
+                </div>
+
+                <!-- Reception & Changing Area -->
+                <div class="card group hover:shadow-authority transition-all duration-300">
+                    <div class="relative overflow-hidden rounded-lg mb-4">
+                        <img src="/image/student_image.jpeg" alt="Reception and changing rooms" class="w-full h-64 object-cover group-hover:scale-105 transition-transform duration-300" loading="lazy" onerror="this.src='https://images.pexels.com/photos/7045715/pexels-photo-7045715.jpeg?auto=compress&cs=tinysrgb&w=800&h=600&dpr=1'; this.onerror=null;" />
+                        <div class="absolute top-4 right-4 bg-primary text-white px-3 py-1 rounded-full text-sm font-medium">
+                            Facilities
+                        </div>
+                    </div>
+                    <h3 class="text-xl font-montserrat font-semibold mb-2">Student Facilities</h3>
+                    <p class="text-text-secondary mb-4">Clean, comfortable facilities designed for student convenience and family comfort.</p>
+                    <ul class="text-sm text-text-secondary space-y-1">
+                        <li>• Spacious changing rooms</li>
+                        <li>• Parent waiting lounge</li>
+                        <li>• Water stations throughout</li>
+                        <li>• Secure storage lockers</li>
+                    </ul>
+                </div>
+            </div>
+
+            <div class="text-center mt-12">
+                <button class="btn-primary text-lg px-8 py-4">Schedule a Personal Tour</button>
+            </div>
+        </div>
+    </section>
+
+    <!-- Certifications & Trust Signals -->
+    <section class="py-16 bg-white">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="text-center mb-12">
+                <h2 class="text-3xl md:text-4xl font-montserrat font-bold text-primary mb-4">Certifications & Safety</h2>
+                <p class="text-text-secondary text-lg max-w-2xl mx-auto">Your safety and trust are our highest priorities. We maintain the highest standards in the industry.</p>
+            </div>
+
+            <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-8">
+                <!-- Safety Certification -->
+                <div class="text-center">
+                    <div class="w-20 h-20 bg-success rounded-full flex items-center justify-center mx-auto mb-4">
+                        <svg class="w-10 h-10 text-white" fill="currentColor" viewBox="0 0 20 20">
+                            <path fill-rule="evenodd" d="M2.166 4.999A11.954 11.954 0 0010 1.944 11.954 11.954 0 0017.834 5c.11.65.166 1.32.166 2.001 0 5.225-3.34 9.67-8 11.317C5.34 16.67 2 12.225 2 7c0-.682.057-1.35.166-2.001zm11.541 3.708a1 1 0 00-1.414-1.414L9 10.586 7.707 9.293a1 1 0 00-1.414 1.414l2 2a1 1 0 001.414 0l4-4z" clip-rule="evenodd"/>
+                        </svg>
+                    </div>
+                    <h3 class="font-montserrat font-semibold text-lg mb-2">Safety Certified</h3>
+                    <p class="text-text-secondary text-sm">First Aid & CPR certified instructors with comprehensive safety protocols</p>
+                </div>
+
+                <!-- Insurance Coverage -->
+                <div class="text-center">
+                    <div class="w-20 h-20 bg-accent rounded-full flex items-center justify-center mx-auto mb-4">
+                        <svg class="w-10 h-10 text-white" fill="currentColor" viewBox="0 0 20 20">
+                            <path d="M4 4a2 2 0 00-2 2v1h16V6a2 2 0 00-2-2H4z"/>
+                            <path fill-rule="evenodd" d="M18 9H2v5a2 2 0 002 2h12a2 2 0 002-2V9zM4 13a1 1 0 011-1h1a1 1 0 110 2H5a1 1 0 01-1-1zm5-1a1 1 0 100 2h1a1 1 0 100-2H9z" clip-rule="evenodd"/>
+                        </svg>
+                    </div>
+                    <h3 class="font-montserrat font-semibold text-lg mb-2">Fully Insured</h3>
+                    <p class="text-text-secondary text-sm">Comprehensive liability insurance protecting students and families</p>
+                </div>
+
+                <!-- Background Checks -->
+                <div class="text-center">
+                    <div class="w-20 h-20 bg-amber-600 rounded-full flex items-center justify-center mx-auto mb-4">
+                        <svg class="w-10 h-10 text-white" fill="currentColor" viewBox="0 0 20 20">
+                            <path fill-rule="evenodd" d="M6.267 3.455a3.066 3.066 0 001.745-.723 3.066 3.066 0 013.976 0 3.066 3.066 0 001.745.723 3.066 3.066 0 012.812 2.812c.051.643.304 1.254.723 1.745a3.066 3.066 0 010 3.976 3.066 3.066 0 00-.723 1.745 3.066 3.066 0 01-2.812 2.812 3.066 3.066 0 00-1.745.723 3.066 3.066 0 01-3.976 0 3.066 3.066 0 00-1.745-.723 3.066 3.066 0 01-2.812-2.812 3.066 3.066 0 00-.723-1.745 3.066 3.066 0 010-3.976 3.066 3.066 0 00.723-1.745 3.066 3.066 0 012.812-2.812zm7.44 5.252a1 1 0 00-1.414-1.414L9 10.586 7.707 9.293a1 1 0 00-1.414 1.414l2 2a1 1 0 001.414 0l4-4z" clip-rule="evenodd"/>
+                        </svg>
+                    </div>
+                    <h3 class="font-montserrat font-semibold text-lg mb-2">Background Verified</h3>
+                    <p class="text-text-secondary text-sm">All instructors undergo thorough background checks and screening</p>
+                </div>
+
+                <!-- Professional Credentials -->
+                <div class="text-center">
+                    <div class="w-20 h-20 bg-primary rounded-full flex items-center justify-center mx-auto mb-4">
+                        <svg class="w-10 h-10 text-white" fill="currentColor" viewBox="0 0 20 20">
+                            <path d="M9.049 2.927c.3-.921 1.603-.921 1.902 0l1.07 3.292a1 1 0 00.95.69h3.462c.969 0 1.371 1.24.588 1.81l-2.8 2.034a1 1 0 00-.364 1.118l1.07 3.292c.3.921-.755 1.688-1.54 1.118l-2.8-2.034a1 1 0 00-1.175 0l-2.8 2.034c-.784.57-1.838-.197-1.539-1.118l1.07-3.292a1 1 0 00-.364-1.118L2.98 8.72c-.783-.57-.38-1.81.588-1.81h3.461a1 1 0 00.951-.69l1.07-3.292z"/>
+                        </svg>
+                    </div>
+                    <h3 class="font-montserrat font-semibold text-lg mb-2">Certified Masters</h3>
+                    <p class="text-text-secondary text-sm">Internationally recognized black belt certifications and teaching credentials</p>
+                </div>
+            </div>
+
+            <!-- Download Credentials -->
+            <div class="text-center mt-12">
+                <div class="bg-surface rounded-lg p-8 max-w-2xl mx-auto">
+                    <h3 class="text-xl font-montserrat font-semibold mb-4">Download Our Credentials</h3>
+                    <p class="text-text-secondary mb-6">Access our complete certification documents, insurance policies, and safety protocols.</p>
+                    <div class="flex flex-col sm:flex-row gap-4 justify-center">
+                        <button class="bg-accent text-white px-6 py-3 rounded-lg font-medium hover:bg-red-700 transition-discipline">
+                            Download Certifications
+                        </button>
+                        <button class="bg-white text-primary border-2 border-primary px-6 py-3 rounded-lg font-medium hover:bg-primary hover:text-white transition-discipline">
+                            Safety Protocols
+                        </button>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- CTA Section -->
+    <section class="py-16 bg-primary text-white">
+        <div class="max-w-4xl mx-auto text-center px-4 sm:px-6 lg:px-8">
+            <h2 class="text-3xl md:text-4xl font-montserrat font-bold mb-6">Ready to Join Our Dojo Family?</h2>
+            <p class="text-xl mb-8 text-gray-200">Experience the difference of training with certified masters in a supportive, character-building environment.</p>
+            <div class="flex flex-col sm:flex-row gap-4 justify-center items-center">
+                <button class="bg-accent text-white px-8 py-4 rounded-lg font-montserrat font-semibold text-lg hover:bg-red-700 transition-all duration-300 transform hover:scale-105">
+                    Schedule Your Free Trial
+                </button>
+                <a href="contact.html" class="text-white border-2 border-white px-8 py-4 rounded-lg font-montserrat font-semibold hover:bg-white hover:text-primary transition-all duration-300">
+                    Contact Our Team
+                </a>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="bg-gray-900 text-white py-12">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="grid grid-cols-1 md:grid-cols-4 gap-8">
+                <!-- Logo and Description -->
+                <div class="col-span-1 md:col-span-2">
+                    <div class="flex items-center mb-4">
+                        <svg class="h-10 w-10 text-accent" viewBox="0 0 40 40" fill="currentColor">
+                            <path d="M20 2L35 10v20L20 38L5 30V10L20 2z"/>
+                            <path d="M20 8L28 12v16L20 32L12 28V12L20 8z" fill="white"/>
+                            <circle cx="20" cy="20" r="4" fill="currentColor"/>
+                        </svg>
+                        <div class="ml-3">
+                            <h3 class="text-xl font-montserrat font-bold">Karate Dojo Pro</h3>
+                            <p class="text-sm text-gray-400">Building Warriors of Character</p>
+                        </div>
+                    </div>
+                    <p class="text-gray-400 mb-4">More than martial arts. We develop discipline, respect, and excellence in every student, creating warriors of character who excel in all aspects of life.</p>
+                    <div class="flex space-x-4">
+                        <a href="javascript:void(0)" class="text-gray-400 hover:text-accent transition-discipline">
+                            <svg class="w-6 h-6" fill="currentColor" viewBox="0 0 24 24">
+                                <path d="M24 4.557c-.883.392-1.832.656-2.828.775 1.017-.609 1.798-1.574 2.165-2.724-.951.564-2.005.974-3.127 1.195-.897-.957-2.178-1.555-3.594-1.555-3.179 0-5.515 2.966-4.797 6.045-4.091-.205-7.719-2.165-10.148-5.144-1.29 2.213-.669 5.108 1.523 6.574-.806-.026-1.566-.247-2.229-.616-.054 2.281 1.581 4.415 3.949 4.89-.693.188-1.452.232-2.224.084.626 1.956 2.444 3.379 4.6 3.419-2.07 1.623-4.678 2.348-7.29 2.04 2.179 1.397 4.768 2.212 7.548 2.212 9.142 0 14.307-7.721 13.995-14.646.962-.695 1.797-1.562 2.457-2.549z"/>
+                            </svg>
+                        </a>
+                        <a href="javascript:void(0)" class="text-gray-400 hover:text-accent transition-discipline">
+                            <svg class="w-6 h-6" fill="currentColor" viewBox="0 0 24 24">
+                                <path d="M22.46 6c-.77.35-1.6.58-2.46.69.88-.53 1.56-1.37 1.88-2.38-.83.5-1.75.85-2.72 1.05C18.37 4.5 17.26 4 16 4c-2.35 0-4.27 1.92-4.27 4.29 0 .34.04.67.11.98C8.28 9.09 5.11 7.38 3 4.79c-.37.63-.58 1.37-.58 2.15 0 1.49.75 2.81 1.91 3.56-.71 0-1.37-.2-1.95-.5v.03c0 2.08 1.48 3.82 3.44 4.21a4.22 4.22 0 0 1-1.93.07 4.28 4.28 0 0 0 4 2.98 8.521 8.521 0 0 1-5.33 1.84c-.34 0-.68-.02-1.02-.06C3.44 20.29 5.7 21 8.12 21 16 21 20.33 14.46 20.33 8.79c0-.19 0-.37-.01-.56.84-.6 1.56-1.36 2.14-2.23z"/>
+                            </svg>
+                        </a>
+                        <a href="javascript:void(0)" class="text-gray-400 hover:text-accent transition-discipline">
+                            <svg class="w-6 h-6" fill="currentColor" viewBox="0 0 24 24">
+                                <path d="M12.017 0C5.396 0 .029 5.367.029 11.987c0 5.079 3.158 9.417 7.618 11.174-.105-.949-.199-2.403.041-3.439.219-.937 1.406-5.957 1.406-5.957s-.359-.72-.359-1.781c0-1.663.967-2.911 2.168-2.911 1.024 0 1.518.769 1.518 1.688 0 1.029-.653 2.567-.992 3.992-.285 1.193.6 2.165 1.775 2.165 2.128 0 3.768-2.245 3.768-5.487 0-2.861-2.063-4.869-5.008-4.869-3.41 0-5.409 2.562-5.409 5.199 0 1.033.394 2.143.889 2.741.097.118.112.222.085.343-.09.375-.293 1.199-.334 1.363-.053.225-.172.271-.402.165-1.495-.69-2.433-2.878-2.433-4.646 0-3.776 2.748-7.252 7.92-7.252 4.158 0 7.392 2.967 7.392 6.923 0 4.135-2.607 7.462-6.233 7.462-1.214 0-2.357-.629-2.75-1.378l-.748 2.853c-.271 1.043-1.002 2.35-1.492 3.146C9.57 23.812 10.763 24.009 12.017 24.009c6.624 0 11.99-5.367 11.99-11.988C24.007 5.367 18.641.001.012.001z"/>
+                            </svg>
+                        </a>
+                        <a href="javascript:void(0)" class="text-gray-400 hover:text-accent transition-discipline">
+                            <svg class="w-6 h-6" fill="currentColor" viewBox="0 0 24 24">
+                                <path d="M12 2.163c3.204 0 3.584.012 4.85.07 3.252.148 4.771 1.691 4.919 4.919.058 1.265.069 1.645.069 4.849 0 3.205-.012 3.584-.069 4.849-.149 3.225-1.664 4.771-4.919 4.919-1.266.058-1.644.07-4.85.07-3.204 0-3.584-.012-4.849-.07-3.26-.149-4.771-1.699-4.919-4.92-.058-1.265-.07-1.644-.07-4.849 0-3.204.013-3.583.07-4.849.149-3.227 1.664-4.771 4.919-4.919 1.266-.057 1.645-.069 4.849-.069zm0-2.163c-3.259 0-3.667.014-4.947.072-4.358.2-6.78 2.618-6.98 6.98-.059 1.281-.073 1.689-.073 4.948 0 3.259.014 3.668.072 4.948.2 4.358 2.618 6.78 6.98 6.98 1.281.058 1.689.072 4.948.072 3.259 0 3.668-.014 4.948-.072 4.354-.2 6.782-2.618 6.979-6.98.059-1.28.073-1.689.073-4.948 0-3.259-.014-3.667-.072-4.947-.196-4.354-2.617-6.78-6.979-6.98-1.281-.059-1.69-.073-4.949-.073zm0 5.838c-3.403 0-6.162 2.759-6.162 6.162s2.759 6.163 6.162 6.163 6.162-2.759 6.162-6.163c0-3.403-2.759-6.162-6.162-6.162zm0 10.162c-2.209 0-4-1.79-4-4 0-2.209 1.791-4 4-4s4 1.791 4 4c0 2.21-1.791 4-4 4zm6.406-11.845c-.796 0-1.441.645-1.441 1.44s.645 1.44 1.441 1.44c.795 0 1.439-.645 1.439-1.44s-.644-1.44-1.439-1.44z"/>
+                            </svg>
+                        </a>
+                    </div>
+                </div>
+
+                <!-- Quick Links -->
+                <div>
+                    <h4 class="text-lg font-montserrat font-semibold mb-4">Quick Links</h4>
+                    <ul class="space-y-2">
+                        <li><a href="programs.html" class="text-gray-400 hover:text-accent transition-discipline">Programs</a></li>
+                        <li><a href="about.html" class="text-gray-400 hover:text-accent transition-discipline">About Us</a></li>
+                        <li><a href="gallery.html" class="text-gray-400 hover:text-accent transition-discipline">Gallery</a></li>
+                        <li><a href="membership.html" class="text-gray-400 hover:text-accent transition-discipline">Membership</a></li>
+                        <li><a href="contact.html" class="text-gray-400 hover:text-accent transition-discipline">Contact</a></li>
+                    </ul>
+                </div>
+
+                <!-- Contact Info -->
+                <div>
+                    <h4 class="text-lg font-montserrat font-semibold mb-4">Contact Info</h4>
+                    <ul class="space-y-2 text-gray-400">
+                        <li class="flex items-center">
+                            <svg class="w-5 h-5 mr-2" fill="currentColor" viewBox="0 0 20 20">
+                                <path fill-rule="evenodd" d="M5.05 4.05a7 7 0 119.9 9.9L10 18.9l-4.95-4.95a7 7 0 010-9.9zM10 11a2 2 0 100-4 2 2 0 000 4z" clip-rule="evenodd"/>
+                            </svg>
+                            123 Warrior Way, Dojo City, DC 12345
+                        </li>
+                        <li class="flex items-center">
+                            <svg class="w-5 h-5 mr-2" fill="currentColor" viewBox="0 0 20 20">
+                                <path d="M2 3a1 1 0 011-1h2.153a1 1 0 01.986.836l.74 4.435a1 1 0 01-.54 1.06l-1.548.773a11.037 11.037 0 006.105 6.105l.774-1.548a1 1 0 011.059-.54l4.435.74a1 1 0 01.836.986V17a1 1 0 01-1 1h-2C7.82 18 2 12.18 2 5V3z"/>
+                            </svg>
+                            (555) 123-DOJO
+                        </li>
+                        <li class="flex items-center">
+                            <svg class="w-5 h-5 mr-2" fill="currentColor" viewBox="0 0 20 20">
+                                <path d="M2.003 5.884L10 9.882l7.997-3.998A2 2 0 0016 4H4a2 2 0 00-1.997 1.884z"/>
+                                <path d="M18 8.118l-8 4-8-4V14a2 2 0 002 2h12a2 2 0 002-2V8.118z"/>
+                            </svg>
+                            info@karatedojopro.com
+                        </li>
+                    </ul>
+                </div>
+            </div>
+
+            <div class="border-t border-gray-800 mt-8 pt-8 text-center text-gray-400">
+                <p>&copy; 2025 Karate Dojo Pro. All Rights Reserved. Building Warriors of Character.</p>
+            </div>
+        </div>
+    </footer>
+
+    <!-- Instructor Modal -->
+    <div id="instructor-modal" class="fixed inset-0 bg-black bg-opacity-50 z-50 hidden flex items-center justify-center p-4">
+        <div class="bg-white rounded-lg max-w-2xl w-full max-h-screen overflow-y-auto">
+            <div class="p-6">
+                <div class="flex justify-between items-start mb-6">
+                    <h2 id="modal-title" class="text-2xl font-montserrat font-bold text-primary"></h2>
+                    <button onclick="closeInstructorModal()" class="text-gray-400 hover:text-gray-600">
+                        <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12"/>
+                        </svg>
+                    </button>
+                </div>
+                
+                <div id="modal-content" class="space-y-6">
+                    <!-- Content will be populated by JavaScript -->
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- JavaScript -->
+    <script>
+        // Mobile menu toggle
+        const mobileMenuButton = document.getElementById('mobile-menu-button');
+        const mobileMenu = document.getElementById('mobile-menu');
+
+        mobileMenuButton.addEventListener('click', () => {
+            mobileMenu.classList.toggle('hidden');
+        });
+
+        // Instructor modal data
+        const instructorData = {
+            david: {
+                name: "Sensei David Martinez",
+                title: "Head Instructor • 5th Dan Black Belt",
+                image: "https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?q=80&w=400&h=400&auto=format&fit=crop&ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D",
+                experience: "15+ years",
+                specialties: ["Traditional Forms", "Self Defense", "Adult Training"],
+                certifications: [
+                    "5th Dan Black Belt - International Karate Federation",
+                    "Certified Youth Instructor - National Safety Council",
+                    "First Aid & CPR Certified",
+                    "Background Check Verified"
+                ],
+                bio: "Sensei David began his martial arts journey at age 12 and has dedicated his life to the art of karate. With over 15 years of teaching experience, he specializes in traditional forms and practical self-defense applications. His teaching philosophy centers on building character through discipline and respect.",
+                philosophy: "Every student has the potential to become a warrior of character. My role is to guide them on that journey.",
+                achievements: [
+                    "Regional Tournament Champion (2018, 2019)",
+                    "Instructor of the Year - State Karate Association (2020)",
+                    "Over 200 students promoted to black belt"
+                ]
+            },
+            maria: {
+                name: "Sensei Maria Rodriguez",
+                title: "Kids Program Director • 4th Dan Black Belt",
+                image: "https://images.unsplash.com/photo-1494790108755-2616b612b786?q=80&w=400&h=400&auto=format&fit=crop&ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D",
+                experience: "12+ years",
+                specialties: ["Kids Training", "Character Development", "Anti-Bullying"],
+                certifications: [
+                    "4th Dan Black Belt - International Karate Federation",
+                    "Child Psychology Certification",
+                    "Youth Safety Instructor Certified",
+                    "Background Check Verified"
+                ],
+                bio: "Sensei Maria specializes in working with children ages 4-16, combining martial arts training with character development. Her background in child psychology helps her create age-appropriate programs that build confidence and discipline.",
+                philosophy: "Building confidence one technique at a time. Every child deserves to feel strong and capable.",
+                achievements: [
+                    "Kids Program Enrollment increased 300% under her leadership",
+                    "Anti-Bullying Workshop Developer",
+                    "Parent Choice Award Winner (2021, 2022)"
+                ]
+            },
+            michael: {
+                name: "Sensei Michael Chen",
+                title: "Competition Coach • 3rd Dan Black Belt",
+                image: "https://images.pexels.com/photos/2379004/pexels-photo-2379004.jpeg?auto=compress&cs=tinysrgb&w=400&h=400&dpr=1",
+                experience: "8+ years",
+                specialties: ["Competition Training", "Sparring", "Advanced Techniques"],
+                certifications: [
+                    "3rd Dan Black Belt - International Karate Federation",
+                    "Competition Judge Certification",
+                    "Sports Psychology Training",
+                    "Background Check Verified"
+                ],
+                bio: "Sensei Michael is our competition specialist, having competed at national levels before transitioning to coaching. He works with students who want to take their skills to competitive levels while maintaining the traditional values of karate.",
+                philosophy: "Excellence is not a skill, it's an attitude. Champions are made through dedication and proper guidance.",
+                achievements: [
+                    "National Tournament Competitor (2015-2018)",
+                    "State Championship Coach (2020, 2021)",
+                    "Developed award-winning competition team"
+                ]
+            }
+        };
+
+        // Open instructor modal
+        function openInstructorModal(instructorId) {
+            const instructor = instructorData[instructorId];
+            if (!instructor) return;
+
+            document.getElementById('modal-title').textContent = instructor.name;
+            
+            const modalContent = document.getElementById('modal-content');
+            modalContent.innerHTML = `
+                <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+                    <div>
+                        <img src="${instructor.image}" alt="${instructor.name}" class="w-full h-64 object-cover rounded-lg shadow-discipline" 
+                             onerror="this.src='https://images.pexels.com/photos/220453/pexels-photo-220453.jpeg?auto=compress&cs=tinysrgb&w=400&h=400&dpr=1'; this.onerror=null;">
+                        <div class="mt-4 text-center">
+                            <h3 class="font-montserrat font-semibold text-lg">${instructor.title}</h3>
+                            <p class="text-text-secondary">${instructor.experience} Experience</p>
+                        </div>
+                    </div>
+                    
+                    <div class="space-y-4">
+                        <div>
+                            <h4 class="font-montserrat font-semibold text-accent mb-2">Specialties</h4>
+                            <div class="flex flex-wrap gap-2">
+                                ${instructor.specialties.map(specialty => `<span class="bg-surface text-text-primary px-3 py-1 rounded-full text-sm">${specialty}</span>`).join('')}
+                            </div>
+                        </div>
+                        
+                        <div>
+                            <h4 class="font-montserrat font-semibold text-accent mb-2">Philosophy</h4>
+                            <p class="text-text-secondary italic">"${instructor.philosophy}"</p>
+                        </div>
+                        
+                        <div>
+                            <h4 class="font-montserrat font-semibold text-accent mb-2">Key Achievements</h4>
+                            <ul class="text-text-secondary text-sm space-y-1">
+                                ${instructor.achievements.map(achievement => `<li>• ${achievement}</li>`).join('')}
+                            </ul>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="mt-6">
+                    <h4 class="font-montserrat font-semibold text-accent mb-3">About ${instructor.name.split(' ')[1]}</h4>
+                    <p class="text-text-secondary mb-4">${instructor.bio}</p>
+                </div>
+                
+                <div class="mt-6">
+                    <h4 class="font-montserrat font-semibold text-accent mb-3">Certifications & Credentials</h4>
+                    <div class="grid grid-cols-1 md:grid-cols-2 gap-3">
+                        ${instructor.certifications.map(cert => `
+                            <div class="flex items-center bg-surface p-3 rounded-lg">
+                                <svg class="w-5 h-5 text-success mr-3" fill="currentColor" viewBox="0 0 20 20">
+                                    <path fill-rule="evenodd" d="M6.267 3.455a3.066 3.066 0 001.745-.723 3.066 3.066 0 013.976 0 3.066 3.066 0 001.745.723 3.066 3.066 0 012.812 2.812c.051.643.304 1.254.723 1.745a3.066 3.066 0 010 3.976 3.066 3.066 0 00-.723 1.745 3.066 3.066 0 01-2.812 2.812 3.066 3.066 0 00-1.745.723 3.066 3.066 0 01-3.976 0 3.066 3.066 0 00-1.745-.723 3.066 3.066 0 01-2.812-2.812 3.066 3.066 0 00-.723-1.745 3.066 3.066 0 010-3.976 3.066 3.066 0 00.723-1.745 3.066 3.066 0 012.812-2.812zm7.44 5.252a1 1 0 00-1.414-1.414L9 10.586 7.707 9.293a1 1 0 00-1.414 1.414l2 2a1 1 0 001.414 0l4-4z" clip-rule="evenodd"/>
+                                </svg>
+                                <span class="text-sm">${cert}</span>
+                            </div>
+                        `).join('')}
+                    </div>
+                </div>
+                
+                <div class="mt-6 text-center">
+                    <button class="btn-primary">Schedule Training with ${instructor.name.split(' ')[1]}</button>
+                </div>
+            `;
+
+            document.getElementById('instructor-modal').classList.remove('hidden');
+            document.body.style.overflow = 'hidden';
+        }
+
+        // Close instructor modal
+        function closeInstructorModal() {
+            document.getElementById('instructor-modal').classList.add('hidden');
+            document.body.style.overflow = 'auto';
+        }
+
+        // Close modal when clicking outside
+        document.getElementById('instructor-modal').addEventListener('click', (e) => {
+            if (e.target === document.getElementById('instructor-modal')) {
+                closeInstructorModal();
+            }
+        });
+
+        // Navbar background on scroll
+        window.addEventListener('scroll', () => {
+            const nav = document.querySelector('nav');
+            if (window.scrollY > 50) {
+                nav.classList.add('bg-white/98');
+                nav.classList.remove('bg-white/95');
+            } else {
+                nav.classList.add('bg-white/95');
+                nav.classList.remove('bg-white/98');
+            }
+        });
+
+        // Intersection Observer for animations
+        const observerOptions = {
+            threshold: 0.1,
+            rootMargin: '0px 0px -50px 0px'
+        };
+
+        const observer = new IntersectionObserver((entries) => {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) {
+                    entry.target.classList.add('section-reveal');
+                }
+            });
+        }, observerOptions);
+
+        // Observe all sections for animations
+        document.querySelectorAll('section').forEach(section => {
+            observer.observe(section);
+        });
+
+        // Book trial button functionality
+        document.querySelectorAll('.btn-primary, button:contains("Book"), button:contains("Schedule")').forEach(button => {
+            button.addEventListener('click', () => {
+                // In a real application, this would open a booking modal or redirect to booking page
+                alert('Booking system would open here. Contact us at (555) 123-DOJO to schedule your free trial!');
+            });
+        });
+    </script>
+<script id="dhws-dataInjector" src="../public/dhws-data-injector.js"></script>
+</body>
+</html>

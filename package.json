@@ -25,8 +25,8 @@
     "start": "node production-server.js",
     "start:backend": "node backend/server.js",
     "start:frontend": "npx http-server . -p 5000 -a 0.0.0.0 --cors",
-    "build": "npm run build:css && echo 'Build completed'",
-    "vercel-build": "npm run build:css"
+    "build": "npm run build:css && node build.js",
+    "vercel-build": "npm run build"
   },
   "author": "",
   "license": "MIT",

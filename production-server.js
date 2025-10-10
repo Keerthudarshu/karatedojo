@@ -217,17 +217,61 @@ app.post('/api/attendance', async (req, res) => {
 
 app.get('/api/attendance/summary', async (req, res) => {
   try {
-    const today = new Date().toISOString().split('T')[0];
-    const result = await pool.query(
-      'SELECT COUNT(*) as total_present FROM attendance WHERE date = $1 AND status = $2',
-      [today, 'Present']
-    );
+    const { date, course, branch } = req.query;
+    const selectedDate = date || new Date().toISOString().split('T')[0];
+    
+    let studentQuery = 'SELECT COUNT(*) as total_students FROM students';
+    let attendanceQuery = 'SELECT COUNT(*) as total_present FROM attendance WHERE date = $1 AND status = $2';
+    let absenteesQuery = `
+      SELECT s.name, s.course, s.branch 
+      FROM students s 
+      LEFT JOIN attendance a ON s.student_id = a.student_id AND a.date = $1 
+      WHERE a.student_id IS NULL OR a.status != 'Present'
+    `;
+    
+    const queryParams = [selectedDate];
+    let paramIndex = 2;
+    
+    // Add course filter
+    if (course) {
+      studentQuery += ` WHERE course = $${paramIndex}`;
+      attendanceQuery += ` AND student_id IN (SELECT student_id FROM students WHERE course = $${paramIndex})`;
+      absenteesQuery += ` AND s.course = $${paramIndex}`;
+      queryParams.push(course);
+      paramIndex++;
+    }
+    
+    // Add branch filter
+    if (branch) {
+      const branchCondition = ` ${course ? 'AND' : 'WHERE'} branch = $${paramIndex}`;
+      studentQuery += branchCondition;
+      attendanceQuery += ` AND student_id IN (SELECT student_id FROM students WHERE ${course ? 'course = $2 AND ' : ''}branch = $${paramIndex})`;
+      absenteesQuery += ` AND s.branch = $${paramIndex}`;
+      queryParams.push(branch);
+      paramIndex++;
+    }
+    
+    console.log('📊 Summary queries:', { studentQuery, attendanceQuery, absenteesQuery, params: queryParams });
+    
+    const [totalStudentsResult, presentResult, absenteesResult] = await Promise.all([
+      pool.query(studentQuery, course || branch ? queryParams.slice(1) : []),
+      pool.query(attendanceQuery + ' AND status = $2', [selectedDate, 'Present', ...queryParams.slice(1)]),
+      pool.query(absenteesQuery, queryParams)
+    ]);
+    
+    const totalStudents = parseInt(totalStudentsResult.rows[0].total_students) || 0;
+    const presentCount = parseInt(presentResult.rows[0].total_present) || 0;
+    const absentCount = totalStudents - presentCount;
+    const absentees = absenteesResult.rows;
     
     res.json({
       success: true,
       summary: {
-        date: today,
-        total_present: parseInt(result.rows[0].total_present) || 0
+        date: selectedDate,
+        total: totalStudents,
+        present: presentCount,
+        absent: absentCount,
+        absentees: absentees
       }
     });
   } catch (error) {

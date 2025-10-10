@@ -220,6 +220,9 @@ app.get('/api/attendance/summary', async (req, res) => {
     const { date, course, branch } = req.query;
     const selectedDate = date || new Date().toISOString().split('T')[0];
     
+    console.log('📊 Summary request:', { date: selectedDate, course, branch });
+    
+    // Simple queries first
     let studentQuery = 'SELECT COUNT(*) as total_students FROM students';
     let attendanceQuery = 'SELECT COUNT(*) as total_present FROM attendance WHERE date = $1 AND status = $2';
     let absenteesQuery = `
@@ -229,40 +232,44 @@ app.get('/api/attendance/summary', async (req, res) => {
       WHERE a.student_id IS NULL OR a.status != 'Present'
     `;
     
-    const queryParams = [selectedDate];
-    let paramIndex = 2;
+    const params = [selectedDate];
     
-    // Add course filter
+    // Add filters if specified
     if (course) {
-      studentQuery += ` WHERE course = $${paramIndex}`;
-      attendanceQuery += ` AND student_id IN (SELECT student_id FROM students WHERE course = $${paramIndex})`;
-      absenteesQuery += ` AND s.course = $${paramIndex}`;
-      queryParams.push(course);
-      paramIndex++;
+      studentQuery += ' WHERE course = $2';
+      attendanceQuery += ' AND student_id IN (SELECT student_id FROM students WHERE course = $3)';
+      absenteesQuery += ' AND s.course = $2';
+      params.push(course);
     }
     
-    // Add branch filter
     if (branch) {
-      const branchCondition = ` ${course ? 'AND' : 'WHERE'} branch = $${paramIndex}`;
-      studentQuery += branchCondition;
-      attendanceQuery += ` AND student_id IN (SELECT student_id FROM students WHERE ${course ? 'course = $2 AND ' : ''}branch = $${paramIndex})`;
-      absenteesQuery += ` AND s.branch = $${paramIndex}`;
-      queryParams.push(branch);
-      paramIndex++;
+      if (course) {
+        studentQuery += ' AND branch = $3';
+        attendanceQuery += ' AND student_id IN (SELECT student_id FROM students WHERE course = $3 AND branch = $4)';
+        absenteesQuery += ' AND s.branch = $3';
+        params.push(branch);
+      } else {
+        studentQuery += ' WHERE branch = $2';
+        attendanceQuery += ' AND student_id IN (SELECT student_id FROM students WHERE branch = $3)';
+        absenteesQuery += ' AND s.branch = $2';
+        params.push(branch);
+      }
     }
     
-    console.log('📊 Summary queries:', { studentQuery, attendanceQuery, absenteesQuery, params: queryParams });
+    console.log('📊 Executing queries with params:', params);
     
     const [totalStudentsResult, presentResult, absenteesResult] = await Promise.all([
-      pool.query(studentQuery, course || branch ? queryParams.slice(1) : []),
-      pool.query(attendanceQuery + ' AND status = $2', [selectedDate, 'Present', ...queryParams.slice(1)]),
-      pool.query(absenteesQuery, queryParams)
+      pool.query(studentQuery, course || branch ? params.slice(1) : []),
+      pool.query(attendanceQuery, course || branch ? [...params, 'Present'] : [selectedDate, 'Present']),
+      pool.query(absenteesQuery, params)
     ]);
     
     const totalStudents = parseInt(totalStudentsResult.rows[0].total_students) || 0;
     const presentCount = parseInt(presentResult.rows[0].total_present) || 0;
     const absentCount = totalStudents - presentCount;
     const absentees = absenteesResult.rows;
+    
+    console.log('📊 Summary results:', { totalStudents, presentCount, absentCount, absenteesCount: absentees.length });
     
     res.json({
       success: true,

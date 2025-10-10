@@ -1,15 +1,67 @@
 const express = require('express');
 const cors = require('cors');
 const path = require('path');
+const { Pool } = require('pg');
+const QRCode = require('qrcode');
 require('dotenv').config();
-
-const { initializeDatabase } = require('./backend/db/database');
-const studentRoutes = require('./backend/routes/studentRoutes');
-const attendanceRoutes = require('./backend/routes/attendanceRoutes');
-const feeRoutes = require('./backend/routes/feeRoutes');
 
 const app = express();
 const PORT = process.env.PORT || process.env.BACKEND_PORT || 3000;
+
+// PostgreSQL connection configuration
+const pool = new Pool({
+  connectionString: process.env.DATABASE_URL,
+  ssl: process.env.NODE_ENV === 'production' ? { rejectUnauthorized: false } : false,
+  max: 20,
+  idleTimeoutMillis: 30000,
+  connectionTimeoutMillis: 2000,
+});
+
+// Test database connection
+const testConnection = async () => {
+  try {
+    const result = await pool.query('SELECT NOW()');
+    console.log('✅ PostgreSQL connection successful:', result.rows[0]);
+    return true;
+  } catch (error) {
+    console.error('❌ PostgreSQL connection failed:', error.message);
+    return false;
+  }
+};
+
+// Initialize database tables
+const initializeDatabase = async () => {
+  try {
+    const fs = require('fs');
+    const schemaPath = path.join(__dirname, 'backend', 'db', 'postgres-schema.sql');
+    
+    if (fs.existsSync(schemaPath)) {
+      const schema = fs.readFileSync(schemaPath, 'utf8');
+      
+      // Execute schema in parts
+      const statements = schema
+        .split(';')
+        .map(stmt => stmt.trim())
+        .filter(stmt => stmt && stmt.length > 10);
+      
+      console.log(`📝 Executing ${statements.length} PostgreSQL statements...`);
+      
+      for (const statement of statements) {
+        try {
+          await pool.query(statement);
+        } catch (error) {
+          if (!error.message.includes('already exists')) {
+            console.log(`ℹ️ SQL statement issue (continuing): ${error.message}`);
+          }
+        }
+      }
+      
+      console.log('✅ Database schema initialized successfully');
+    }
+  } catch (error) {
+    console.log('ℹ️ Schema initialization skipped:', error.message);
+  }
+};
 
 // Middleware
 app.use(cors());
@@ -19,22 +71,312 @@ app.use(express.urlencoded({ extended: true }));
 // Serve static files from root directory (frontend)
 app.use(express.static(path.join(__dirname)));
 
-// Serve uploads directory
-app.use('/uploads', express.static(path.join(__dirname, 'backend', 'uploads')));
+// Students API
+app.get('/api/students', async (req, res) => {
+  try {
+    const result = await pool.query('SELECT * FROM students ORDER BY created_at DESC');
+    res.json({
+      success: true,
+      students: result.rows
+    });
+  } catch (error) {
+    console.error('Students API error:', error);
+    res.status(500).json({
+      success: false,
+      error: error.message
+    });
+  }
+});
 
-// API Routes
-app.use('/api/students', studentRoutes);
-app.use('/api/attendance', attendanceRoutes);
-app.use('/api/fees', feeRoutes);
+app.post('/api/students', async (req, res) => {
+  try {
+    const { name, branch, course, age, belt_level, phone, email } = req.body;
+
+    if (!name || !branch || !course) {
+      return res.status(400).json({
+        success: false,
+        error: 'Name, branch, and course are required'
+      });
+    }
+
+    // Generate student ID
+    const branchPrefix = branch.substring(0, 3).toLowerCase();
+    const timestamp = Date.now().toString().slice(-6);
+    const studentId = `${branchPrefix}-${timestamp}`;
+
+    // Generate QR code
+    const qrData = JSON.stringify({
+      id: studentId,
+      name,
+      branch,
+      course,
+      belt: belt_level || 'White'
+    });
+    const qrCodeDataUrl = await QRCode.toDataURL(qrData);
+
+    // Insert student
+    const result = await pool.query(
+      'INSERT INTO students (student_id, name, branch, course, age, belt_level, phone, email, qr_code) VALUES ($1, $2, $3, $4, $5, $6, $7, $8, $9) RETURNING id',
+      [studentId, name, branch, course, age, belt_level || 'White', phone, email, qrCodeDataUrl]
+    );
+
+    res.status(201).json({
+      success: true,
+      message: 'Student added successfully',
+      studentId: studentId,
+      qrCode: qrCodeDataUrl
+    });
+  } catch (error) {
+    console.error('Add student error:', error);
+    res.status(500).json({
+      success: false,
+      error: error.message
+    });
+  }
+});
+
+// Attendance API
+app.get('/api/attendance', async (req, res) => {
+  try {
+    const { date } = req.query;
+    let query = `
+      SELECT a.*, s.name as student_name, s.course, s.branch 
+      FROM attendance a 
+      LEFT JOIN students s ON a.student_id = s.student_id 
+      ORDER BY a.date DESC, a.marked_at DESC
+    `;
+    const result = await pool.query(query);
+    
+    res.json({
+      success: true,
+      attendance: result.rows
+    });
+  } catch (error) {
+    console.error('Attendance API error:', error);
+    res.status(500).json({
+      success: false,
+      error: error.message
+    });
+  }
+});
+
+app.post('/api/attendance', async (req, res) => {
+  try {
+    const { student_id, date, status } = req.body;
+
+    if (!student_id || !date) {
+      return res.status(400).json({
+        success: false,
+        error: 'Student ID and date are required'
+      });
+    }
+
+    const result = await pool.query(
+      'INSERT INTO attendance (student_id, date, status) VALUES ($1, $2, $3) ON CONFLICT (student_id, date) DO UPDATE SET status = $3, marked_at = CURRENT_TIMESTAMP RETURNING id',
+      [student_id, date, status || 'Present']
+    );
+
+    res.status(201).json({
+      success: true,
+      message: 'Attendance marked successfully',
+      id: result.rows[0]?.id
+    });
+  } catch (error) {
+    console.error('Attendance post error:', error);
+    res.status(500).json({
+      success: false,
+      error: error.message
+    });
+  }
+});
+
+app.get('/api/attendance/summary', async (req, res) => {
+  try {
+    const today = new Date().toISOString().split('T')[0];
+    const result = await pool.query(
+      'SELECT COUNT(*) as total_present FROM attendance WHERE date = $1 AND status = $2',
+      [today, 'Present']
+    );
+    
+    res.json({
+      success: true,
+      summary: {
+        date: today,
+        total_present: parseInt(result.rows[0].total_present) || 0
+      }
+    });
+  } catch (error) {
+    console.error('Attendance summary error:', error);
+    res.status(500).json({
+      success: false,
+      error: error.message
+    });
+  }
+});
+
+// Fees API
+app.get('/api/fees', async (req, res) => {
+  try {
+    const { unpaid } = req.query;
+    let query = `
+      SELECT f.*, s.name as student_name, s.course, s.branch 
+      FROM fees f 
+      LEFT JOIN students s ON f.student_id = s.student_id 
+    `;
+    
+    if (unpaid === 'true') {
+      query += ' WHERE f.paid = false ';
+    }
+    
+    query += ' ORDER BY f.due_date DESC';
+    
+    const result = await pool.query(query);
+    
+    res.json({
+      success: true,
+      fees: result.rows
+    });
+  } catch (error) {
+    console.error('Fees API error:', error);
+    res.status(500).json({
+      success: false,
+      error: error.message
+    });
+  }
+});
+
+app.post('/api/fees', async (req, res) => {
+  try {
+    const { student_id, amount, due_date, month, year } = req.body;
+
+    if (!student_id || !amount || !due_date) {
+      return res.status(400).json({
+        success: false,
+        error: 'Student ID, amount, and due date are required'
+      });
+    }
+
+    const result = await pool.query(
+      'INSERT INTO fees (student_id, amount, due_date, month, year) VALUES ($1, $2, $3, $4, $5) ON CONFLICT (student_id, month, year) DO NOTHING RETURNING id',
+      [student_id, amount, due_date, month, year]
+    );
+
+    res.status(201).json({
+      success: true,
+      message: 'Fee record added successfully',
+      id: result.rows[0]?.id
+    });
+  } catch (error) {
+    console.error('Fees post error:', error);
+    res.status(500).json({
+      success: false,
+      error: error.message
+    });
+  }
+});
+
+app.get('/api/fees/alerts', async (req, res) => {
+  try {
+    const result = await pool.query(
+      'SELECT COUNT(*) as overdue_count FROM fees WHERE due_date < CURRENT_DATE AND paid = false'
+    );
+    
+    res.json({
+      success: true,
+      alerts: {
+        overdue_fees: parseInt(result.rows[0].overdue_count) || 0
+      }
+    });
+  } catch (error) {
+    console.error('Fee alerts error:', error);
+    res.status(500).json({
+      success: false,
+      error: error.message
+    });
+  }
+});
+
+app.post('/api/fees/generate-monthly', async (req, res) => {
+  try {
+    const { month, year, amount } = req.body;
+    
+    // Get all active students
+    const students = await pool.query('SELECT student_id FROM students');
+    
+    let generated = 0;
+    for (const student of students.rows) {
+      try {
+        const dueDate = new Date(year, month - 1, 15); // 15th of the month
+        await pool.query(
+          'INSERT INTO fees (student_id, amount, due_date, month, year) VALUES ($1, $2, $3, $4, $5) ON CONFLICT (student_id, month, year) DO NOTHING',
+          [student.student_id, amount, dueDate, month, year]
+        );
+        generated++;
+      } catch (err) {
+        console.log(`Fee already exists for student ${student.student_id}`);
+      }
+    }
+    
+    res.json({
+      success: true,
+      message: `Generated ${generated} fee records for ${month}/${year}`
+    });
+  } catch (error) {
+    console.error('Generate monthly fees error:', error);
+    res.status(500).json({
+      success: false,
+      error: error.message
+    });
+  }
+});
+
+app.put('/api/fees/:id/pay', async (req, res) => {
+  try {
+    const { id } = req.params;
+    const result = await pool.query(
+      'UPDATE fees SET paid = true, paid_date = CURRENT_TIMESTAMP WHERE id = $1 RETURNING *',
+      [id]
+    );
+    
+    if (result.rows.length === 0) {
+      return res.status(404).json({
+        success: false,
+        error: 'Fee record not found'
+      });
+    }
+    
+    res.json({
+      success: true,
+      message: 'Fee payment recorded successfully'
+    });
+  } catch (error) {
+    console.error('Fee payment error:', error);
+    res.status(500).json({
+      success: false,
+      error: error.message
+    });
+  }
+});
 
 // Health check endpoint
-app.get('/api/health', (req, res) => {
-  res.json({ 
-    status: 'ok', 
-    message: 'Karate Dojo Academy API is running',
-    timestamp: new Date().toISOString(),
-    environment: process.env.NODE_ENV || 'production'
-  });
+app.get('/api/health', async (req, res) => {
+  try {
+    const result = await pool.query('SELECT NOW()');
+    res.json({ 
+      status: 'ok', 
+      message: 'Karate Dojo Academy API is running with PostgreSQL',
+      timestamp: new Date().toISOString(),
+      environment: process.env.NODE_ENV || 'production',
+      database: 'PostgreSQL (Neon)',
+      db_time: result.rows[0].now
+    });
+  } catch (error) {
+    res.status(500).json({ 
+      status: 'error', 
+      message: 'PostgreSQL database connection failed',
+      error: error.message 
+    });
+  }
 });
 
 // Serve frontend files
@@ -72,23 +414,33 @@ const startServer = async () => {
   try {
     console.log('🔄 Starting Karate Dojo Academy server...');
     
-    // Initialize database
-    await initializeDatabase();
-    console.log('✅ Database initialized successfully');
+    // Test database connection
+    const dbConnected = await testConnection();
+    if (!dbConnected) {
+      console.warn('⚠️ Database connection failed, but continuing...');
+    } else {
+      // Initialize database schema
+      await initializeDatabase();
+    }
     
     // Start server
     app.listen(PORT, '0.0.0.0', () => {
       console.log(`🚀 Karate Dojo Academy server running on http://0.0.0.0:${PORT}`);
       console.log(`📱 For mobile access, use your computer's IP address`);
       console.log(`🌐 Frontend available at: http://0.0.0.0:${PORT}`);
+      console.log(`🗄️ Database: PostgreSQL (Neon)`);
       console.log(`📚 API endpoints available at:`);
       console.log(`   - GET  /api/health`);
       console.log(`   - POST /api/students`);
       console.log(`   - GET  /api/students`);
       console.log(`   - POST /api/attendance`);
       console.log(`   - GET  /api/attendance`);
+      console.log(`   - GET  /api/attendance/summary`);
       console.log(`   - POST /api/fees`);
       console.log(`   - GET  /api/fees`);
+      console.log(`   - GET  /api/fees/alerts`);
+      console.log(`   - POST /api/fees/generate-monthly`);
+      console.log(`   - PUT  /api/fees/:id/pay`);
       console.log(`📁 Static files served from: ${__dirname}`);
     });
   } catch (error) {

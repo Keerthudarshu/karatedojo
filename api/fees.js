@@ -1,13 +1,13 @@
-const mysql = require('mysql2/promise');
+const { Pool } = require('pg');
 
-// Database connection configuration
-const dbConfig = {
-  host: process.env.MYSQL_HOST || 'localhost',
-  user: process.env.MYSQL_USER || 'root',
-  password: process.env.MYSQL_PASSWORD || '1234',
-  database: 'karate',
-  ssl: process.env.NODE_ENV === 'production' ? { rejectUnauthorized: false } : false
-};
+// PostgreSQL connection configuration
+const pool = new Pool({
+  connectionString: process.env.DATABASE_URL,
+  ssl: process.env.NODE_ENV === 'production' ? { rejectUnauthorized: false } : false,
+  max: 20,
+  idleTimeoutMillis: 30000,
+  connectionTimeoutMillis: 2000,
+});
 
 export default async function handler(req, res) {
   // Enable CORS
@@ -21,48 +21,42 @@ export default async function handler(req, res) {
   }
 
   try {
-    const connection = await mysql.createConnection(dbConfig);
-
     if (req.method === 'GET') {
       // Get fee records
-      const [rows] = await connection.execute(`
+      const result = await pool.query(`
         SELECT f.*, s.name as student_name, s.course, s.branch 
         FROM fees f 
         LEFT JOIN students s ON f.student_id = s.student_id 
         ORDER BY f.due_date DESC
       `);
-      await connection.end();
       
       res.status(200).json({
         success: true,
-        fees: rows
+        fees: result.rows
       });
     } else if (req.method === 'POST') {
       // Add fee record
-      const { student_id, amount, due_date, status, payment_date, payment_method, notes } = req.body;
+      const { student_id, amount, due_date, month, year } = req.body;
 
       if (!student_id || !amount || !due_date) {
-        await connection.end();
         return res.status(400).json({
           success: false,
           error: 'Student ID, amount, and due date are required'
         });
       }
 
-      // Insert fee record
-      const [result] = await connection.execute(
-        'INSERT INTO fees (student_id, amount, due_date, status, payment_date, payment_method, notes) VALUES (?, ?, ?, ?, ?, ?, ?)',
-        [student_id, amount, due_date, status || 'pending', payment_date, payment_method, notes]
+      // Insert fee record using PostgreSQL syntax
+      const result = await pool.query(
+        'INSERT INTO fees (student_id, amount, due_date, month, year) VALUES ($1, $2, $3, $4, $5) ON CONFLICT (student_id, month, year) DO NOTHING RETURNING id',
+        [student_id, amount, due_date, month, year]
       );
-
-      await connection.end();
 
       res.status(201).json({
         success: true,
-        message: 'Fee record added successfully'
+        message: 'Fee record added successfully',
+        id: result.rows[0]?.id
       });
     } else {
-      await connection.end();
       res.status(405).json({ success: false, error: 'Method not allowed' });
     }
   } catch (error) {

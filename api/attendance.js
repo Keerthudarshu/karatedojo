@@ -1,13 +1,13 @@
-const mysql = require('mysql2/promise');
+const { Pool } = require('pg');
 
-// Database connection configuration
-const dbConfig = {
-  host: process.env.MYSQL_HOST || 'localhost',
-  user: process.env.MYSQL_USER || 'root',
-  password: process.env.MYSQL_PASSWORD || '1234',
-  database: 'karate',
-  ssl: process.env.NODE_ENV === 'production' ? { rejectUnauthorized: false } : false
-};
+// PostgreSQL connection configuration
+const pool = new Pool({
+  connectionString: process.env.DATABASE_URL,
+  ssl: process.env.NODE_ENV === 'production' ? { rejectUnauthorized: false } : false,
+  max: 20,
+  idleTimeoutMillis: 30000,
+  connectionTimeoutMillis: 2000,
+});
 
 export default async function handler(req, res) {
   // Enable CORS
@@ -21,48 +21,42 @@ export default async function handler(req, res) {
   }
 
   try {
-    const connection = await mysql.createConnection(dbConfig);
-
     if (req.method === 'GET') {
       // Get attendance records
-      const [rows] = await connection.execute(`
+      const result = await pool.query(`
         SELECT a.*, s.name as student_name, s.course, s.branch 
         FROM attendance a 
         LEFT JOIN students s ON a.student_id = s.student_id 
-        ORDER BY a.date DESC, a.time DESC
+        ORDER BY a.date DESC, a.marked_at DESC
       `);
-      await connection.end();
       
       res.status(200).json({
         success: true,
-        attendance: rows
+        attendance: result.rows
       });
     } else if (req.method === 'POST') {
       // Mark attendance
-      const { student_id, date, time, status } = req.body;
+      const { student_id, date, status } = req.body;
 
       if (!student_id || !date) {
-        await connection.end();
         return res.status(400).json({
           success: false,
           error: 'Student ID and date are required'
         });
       }
 
-      // Insert attendance record
-      const [result] = await connection.execute(
-        'INSERT INTO attendance (student_id, date, time, status) VALUES (?, ?, ?, ?)',
-        [student_id, date, time || new Date().toLocaleTimeString(), status || 'present']
+      // Insert attendance record using PostgreSQL syntax
+      const result = await pool.query(
+        'INSERT INTO attendance (student_id, date, status) VALUES ($1, $2, $3) ON CONFLICT (student_id, date) DO UPDATE SET status = $3, marked_at = CURRENT_TIMESTAMP RETURNING id',
+        [student_id, date, status || 'Present']
       );
-
-      await connection.end();
 
       res.status(201).json({
         success: true,
-        message: 'Attendance marked successfully'
+        message: 'Attendance marked successfully',
+        id: result.rows[0].id
       });
     } else {
-      await connection.end();
       res.status(405).json({ success: false, error: 'Method not allowed' });
     }
   } catch (error) {

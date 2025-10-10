@@ -134,7 +134,8 @@
         // Show load time immediately
         document.getElementById('loadTime').textContent = new Date().toLocaleTimeString();
         
-        const API_BASE = window.location.origin + '/api';
+        // API Configuration - Use Render backend for production
+        const API_BASE = 'https://karatedojo.onrender.com/api';
         console.log('🚀 Fresh students page loaded!', new Date());
 
         // Test API immediately

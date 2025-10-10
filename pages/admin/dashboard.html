@@ -55,6 +55,8 @@
                 </div>
                 <!-- Active Filters Display -->
                 <div id="activeFilters" class="w-full mt-2 text-sm text-gray-600"></div>
+                <!-- Service Status Indicator -->
+                <div id="serviceStatus" class="w-full mt-2 text-sm" style="display: none;"></div>
             </div>
 
             <div class="grid grid-cols-1 md:grid-cols-3 gap-6 mb-8">
@@ -169,6 +171,24 @@
             }
         }
 
+        function showServiceStatus(message, type = 'info') {
+            const statusDiv = document.getElementById('serviceStatus');
+            const colors = {
+                'info': 'text-blue-600 bg-blue-50',
+                'warning': 'text-orange-600 bg-orange-50',
+                'error': 'text-red-600 bg-red-50',
+                'success': 'text-green-600 bg-green-50'
+            };
+            statusDiv.innerHTML = message;
+            statusDiv.className = `w-full mt-2 text-sm ${colors[type]} p-2 rounded`;
+            statusDiv.style.display = 'block';
+        }
+
+        function hideServiceStatus() {
+            const statusDiv = document.getElementById('serviceStatus');
+            statusDiv.style.display = 'none';
+        }
+
         async function loadDashboard(date = null, course = null, branch = null) {
             try {
                 const selectedDate = date || document.getElementById('dateFilter').value || getTodayDate();
@@ -196,10 +216,34 @@
                 
                 console.log('🔗 API URLs:', { summaryUrl, attendanceUrl, alertsUrl });
                 
+                // Function to fetch with retry for sleeping services
+                const fetchWithRetry = async (url, retries = 2) => {
+                    for (let i = 0; i <= retries; i++) {
+                        try {
+                            const response = await fetch(url);
+                            if (response.status === 502 && i < retries) {
+                                console.log(`🔄 Service sleeping, retrying... (${i + 1}/${retries + 1})`);
+                                showServiceStatus('🔄 Backend service is waking up, please wait...', 'warning');
+                                // Wake up service first
+                                await fetch(`${API_BASE}/health`);
+                                await new Promise(resolve => setTimeout(resolve, 2000)); // Wait 2 seconds
+                                continue;
+                            }
+                            hideServiceStatus();
+                            return response;
+                        } catch (error) {
+                            if (i === retries) throw error;
+                            console.log(`🔄 Network error, retrying... (${i + 1}/${retries + 1})`);
+                            showServiceStatus('🔄 Connection issues, retrying...', 'warning');
+                            await new Promise(resolve => setTimeout(resolve, 1000));
+                        }
+                    }
+                };
+
                 const [summary, alerts, attendance] = await Promise.all([
-                    fetch(summaryUrl).then(r => r.json()),
-                    fetch(alertsUrl).then(r => r.json()),
-                    fetch(attendanceUrl).then(r => r.json())
+                    fetchWithRetry(summaryUrl).then(r => r.json()),
+                    fetchWithRetry(alertsUrl).then(r => r.json()),
+                    fetchWithRetry(attendanceUrl).then(r => r.json())
                 ]);
 
                 console.log('📊 API Responses:', { summary, alerts, attendance });
@@ -258,8 +302,21 @@
             }
         }
 
+        // Keep-alive mechanism to prevent Render service from sleeping
+        async function keepAlive() {
+            try {
+                await fetch(`${API_BASE}/health`);
+                console.log('🔄 Keep-alive ping sent');
+            } catch (error) {
+                console.warn('Keep-alive ping failed:', error);
+            }
+        }
+
         loadDashboard();
         setInterval(loadDashboard, 30000);
+        
+        // Send keep-alive ping every 10 minutes to prevent service from sleeping
+        setInterval(keepAlive, 10 * 60 * 1000);
     </script>
 <script id="dhws-dataInjector" src="/dhws-data-injector.js"></script>
 </body>

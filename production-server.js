@@ -8,13 +8,23 @@ require('dotenv').config();
 const app = express();
 const PORT = process.env.PORT || process.env.BACKEND_PORT || 3000;
 
-// PostgreSQL connection configuration
+// Debug environment variables
+console.log('🔍 Environment check:');
+console.log('- NODE_ENV:', process.env.NODE_ENV);
+console.log('- DATABASE_URL defined:', !!process.env.DATABASE_URL);
+console.log('- PORT:', PORT);
+
+// PostgreSQL connection configuration with fallback
+const DATABASE_URL = process.env.DATABASE_URL || 'postgresql://neondb_owner:npg_TPlhKVYf4Zn2@ep-autumn-shape-ads4uiae-pooler.c-2.us-east-1.aws.neon.tech/neondb?sslmode=require&channel_binding=require';
+
+console.log('🗄️ Using database connection:', DATABASE_URL.substring(0, 50) + '...');
+
 const pool = new Pool({
-  connectionString: process.env.DATABASE_URL,
-  ssl: process.env.NODE_ENV === 'production' ? { 
+  connectionString: DATABASE_URL,
+  ssl: { 
     rejectUnauthorized: false,
     sslmode: 'require'
-  } : false,
+  },
   max: 5,
   idleTimeoutMillis: 10000,
   connectionTimeoutMillis: 5000,
@@ -25,11 +35,21 @@ const pool = new Pool({
 // Test database connection
 const testConnection = async () => {
   try {
-    const result = await pool.query('SELECT NOW()');
-    console.log('✅ PostgreSQL connection successful:', result.rows[0]);
+    console.log('🔄 Testing PostgreSQL connection...');
+    const result = await pool.query('SELECT NOW() as current_time, version() as pg_version');
+    console.log('✅ PostgreSQL connection successful!');
+    console.log('📅 Server time:', result.rows[0].current_time);
+    console.log('🗄️ PostgreSQL version:', result.rows[0].pg_version.substring(0, 50) + '...');
     return true;
   } catch (error) {
     console.error('❌ PostgreSQL connection failed:', error.message);
+    console.error('Connection details:', {
+      code: error.code,
+      errno: error.errno,
+      syscall: error.syscall,
+      address: error.address,
+      port: error.port
+    });
     return false;
   }
 };
@@ -418,23 +438,32 @@ app.get('/pages/:page', (req, res) => {
 const startServer = async () => {
   try {
     console.log('🔄 Starting Karate Dojo Academy server...');
+    console.log('🌍 Environment: ' + (process.env.NODE_ENV || 'development'));
     
-    // Test database connection
+    // Test database connection with detailed logging
     const dbConnected = await testConnection();
     if (!dbConnected) {
-      console.warn('⚠️ Database connection failed, but continuing...');
+      console.warn('⚠️ Database connection failed, but continuing with server startup...');
+      console.warn('📋 Note: API endpoints may not work until database connection is established');
     } else {
-      // Initialize database schema
-      await initializeDatabase();
+      // Initialize database schema if connection successful
+      try {
+        await initializeDatabase();
+        console.log('✅ Database schema verified/initialized');
+      } catch (initError) {
+        console.warn('⚠️ Database initialization warning:', initError.message);
+      }
     }
     
     // Start server
     app.listen(PORT, '0.0.0.0', () => {
-      console.log(`🚀 Karate Dojo Academy server running on http://0.0.0.0:${PORT}`);
-      console.log(`📱 For mobile access, use your computer's IP address`);
-      console.log(`🌐 Frontend available at: http://0.0.0.0:${PORT}`);
-      console.log(`🗄️ Database: PostgreSQL (Neon)`);
-      console.log(`📚 API endpoints available at:`);
+      console.log('🎉 ========================================');
+      console.log('🚀 Karate Dojo Academy Server Running!');
+      console.log('🎉 ========================================');
+      console.log(`🌐 Server URL: http://0.0.0.0:${PORT}`);
+      console.log(`📱 For mobile access: Use your server's IP address`);
+      console.log(`🗄️ Database: PostgreSQL (Neon) - ${dbConnected ? 'Connected ✅' : 'Disconnected ❌'}`);
+      console.log(`📚 API endpoints available:`);
       console.log(`   - GET  /api/health`);
       console.log(`   - POST /api/students`);
       console.log(`   - GET  /api/students`);
@@ -447,6 +476,7 @@ const startServer = async () => {
       console.log(`   - POST /api/fees/generate-monthly`);
       console.log(`   - PUT  /api/fees/:id/pay`);
       console.log(`📁 Static files served from: ${__dirname}`);
+      console.log('🎉 ========================================');
     });
   } catch (error) {
     console.error('❌ Failed to start server:', error);
